@@ -4980,3 +4980,153 @@ a.footer-contact-clean-item:hover {
   }
 }
 
+/* ════════════════════════════════════════════════════
+   COMPREHENSIVE MOBILE RESPONSIVE DESIGN (320px - 900px)
+   ════════════════════════════════════════════════════ */
+@media (max-width: 900px) {
+  /* Mobile Header Navigation */
+  .pro-hero-banner-new {
+    min-height: 50vh;
+    padding: 0 0 3rem 0;
+  }
+
+  .pro-hero-nav {
+    padding: 1.2rem 1.25rem;
+  }
+
+  .pro-brand-logo-img {
+    height: 38px;
+  }
+
+  .desktop-only-cta {
+    display: none !important;
+  }
+
+  .hero-mobile-toggle {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    z-index: 1001;
+  }
+
+  .pro-nav-menu {
+    display: none;
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(10, 10, 12, 0.97);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    z-index: 1000;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 2rem;
+    padding: 2rem;
+  }
+
+  .pro-nav-menu.mobile-active {
+    display: flex !important;
+  }
+
+  .pro-nav-link {
+    font-size: 1.25rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    color: #FFFFFF;
+  }
+
+  .pro-nav-link.active {
+    color: var(--primary-gold);
+  }
+
+  .pro-hero-center-content {
+    padding: 3rem 1rem 2rem 1rem;
+  }
+
+  .pro-hero-main-heading {
+    font-size: clamp(2.2rem, 9vw, 3.5rem);
+    letter-spacing: 0.04em;
+  }
+
+  .pro-hero-sub-location {
+    font-size: 0.68rem;
+    letter-spacing: 0.18em;
+    margin-top: 0.4rem;
+  }
+
+  /* Contact page 2-column grid to 1-column on mobile */
+  .pro-main-wrapper {
+    padding: 2rem 1.25rem 4rem 1.25rem;
+  }
+
+  .pro-main-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .pro-studio-card {
+    padding: 2rem 1.5rem;
+  }
+
+  .pro-form-card {
+    padding: 2rem 1.5rem;
+  }
+
+  .pro-field-row {
+    grid-template-columns: 1fr;
+    gap: 1.2rem;
+  }
+
+  .pro-form-title {
+    font-size: 1.4rem;
+  }
+
+  /* About page founder spotlight grid */
+  .founder-spotlight-matched-grid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .founder-info-left-col {
+    padding-right: 0;
+  }
+
+  /* Pre-footer banner and site footer */
+  .footer-banner-section {
+    height: 140px !important;
+  }
+
+  .site-footer__inner {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    padding: 2.5rem 1.25rem;
+  }
+
+  .footer-nav-section {
+    grid-template-columns: 1fr 1fr;
+    gap: 1.8rem;
+  }
+
+  .footer-contact-clean-list {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.85rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .footer-nav-section {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .pro-hero-main-heading {
+    font-size: 2.1rem;
+  }
+}
+

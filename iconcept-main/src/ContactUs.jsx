@@ -65,34 +65,34 @@ export default function ContactUs({ onNavigate }) {
 
           <ul className={`pro-nav-menu ${mobileMenuOpen ? 'mobile-active' : ''}`}>
             <li>
-              <a href="#home" className="pro-nav-link" onClick={(e) => { e.preventDefault(); onNavigate('home'); }}>
+              <a href="#home" className="pro-nav-link" onClick={(e) => { e.preventDefault(); setMobileMenuOpen(false); onNavigate('home'); }}>
                 HOME
               </a>
             </li>
             <li>
-              <a href="#about" className="pro-nav-link" onClick={(e) => { e.preventDefault(); onNavigate('about'); }}>
+              <a href="#about" className="pro-nav-link" onClick={(e) => { e.preventDefault(); setMobileMenuOpen(false); onNavigate('about'); }}>
                 ABOUT US
               </a>
             </li>
             <li>
-              <a href="#services" className="pro-nav-link" onClick={(e) => { e.preventDefault(); onNavigate('home', 'services'); }}>
+              <a href="#services" className="pro-nav-link" onClick={(e) => { e.preventDefault(); setMobileMenuOpen(false); onNavigate('home', 'services'); }}>
                 OUR SERVICES
               </a>
             </li>
             <li>
-              <a href="#portfolio" className="pro-nav-link" onClick={(e) => { e.preventDefault(); onNavigate('home', 'portfolio'); }}>
+              <a href="#portfolio" className="pro-nav-link" onClick={(e) => { e.preventDefault(); setMobileMenuOpen(false); onNavigate('home', 'portfolio'); }}>
                 PROJECT GALLERY
               </a>
             </li>
             <li>
-              <a href="#contacts" className="pro-nav-link active" onClick={(e) => { e.preventDefault(); scrollToTop(); }}>
+              <a href="#contacts" className="pro-nav-link active" onClick={(e) => { e.preventDefault(); setMobileMenuOpen(false); scrollToTop(); }}>
                 CONTACT US
               </a>
             </li>
           </ul>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-            <button className="pro-cta-btn-pill" onClick={() => scrollToTop()}>
+            <button className="pro-cta-btn-pill desktop-only-cta" onClick={() => scrollToTop()}>
               <span>GET YOUR DESIGN</span>
               <ChevronRight size={14} />
             </button>

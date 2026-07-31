@@ -248,11 +248,11 @@ export default function App() {
           </a>
 
           <ul className={`hero-nav-menu ${mobileMenuOpen ? 'mobile-active' : ''}`}>
-            <li><a href="#home" className={`hero-nav-link ${currentPage === 'home' ? 'active' : ''}`} onClick={(e) => { e.preventDefault(); handleNavigate('home'); }}>Home</a></li>
-            <li><a href="#about" className="hero-nav-link" onClick={(e) => { e.preventDefault(); handleNavigate('about'); }}>About us</a></li>
-            <li><a href="#services" className="hero-nav-link" onClick={(e) => { e.preventDefault(); handleNavigate('home', 'services'); }}>Our Services</a></li>
-            <li><a href="#portfolio" className="hero-nav-link" onClick={(e) => { e.preventDefault(); handleNavigate('home', 'portfolio'); }}>Project Gallery</a></li>
-            <li><a href="#contacts" className="hero-nav-link" onClick={(e) => { e.preventDefault(); handleNavigate('contacts'); }}>Contact us</a></li>
+            <li><a href="#home" className={`hero-nav-link ${currentPage === 'home' ? 'active' : ''}`} onClick={(e) => { e.preventDefault(); setMobileMenuOpen(false); handleNavigate('home'); }}>Home</a></li>
+            <li><a href="#about" className="hero-nav-link" onClick={(e) => { e.preventDefault(); setMobileMenuOpen(false); handleNavigate('about'); }}>About us</a></li>
+            <li><a href="#services" className="hero-nav-link" onClick={(e) => { e.preventDefault(); setMobileMenuOpen(false); handleNavigate('home', 'services'); }}>Our Services</a></li>
+            <li><a href="#portfolio" className="hero-nav-link" onClick={(e) => { e.preventDefault(); setMobileMenuOpen(false); handleNavigate('home', 'portfolio'); }}>Project Gallery</a></li>
+            <li><a href="#contacts" className="hero-nav-link" onClick={(e) => { e.preventDefault(); setMobileMenuOpen(false); handleNavigate('contacts'); }}>Contact us</a></li>
           </ul>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
