@@ -248,19 +248,30 @@ export default function App() {
           </a>
 
           <ul className={`hero-nav-menu ${mobileMenuOpen ? 'mobile-active' : ''}`}>
+            {mobileMenuOpen && (
+              <button className="mobile-menu-close-btn" onClick={() => setMobileMenuOpen(false)}>
+                <X size={28} color="#FFFFFF" />
+              </button>
+            )}
             <li><a href="#home" className={`hero-nav-link ${currentPage === 'home' ? 'active' : ''}`} onClick={(e) => { e.preventDefault(); setMobileMenuOpen(false); handleNavigate('home'); }}>Home</a></li>
             <li><a href="#about" className="hero-nav-link" onClick={(e) => { e.preventDefault(); setMobileMenuOpen(false); handleNavigate('about'); }}>About us</a></li>
             <li><a href="#services" className="hero-nav-link" onClick={(e) => { e.preventDefault(); setMobileMenuOpen(false); handleNavigate('home', 'services'); }}>Our Services</a></li>
             <li><a href="#portfolio" className="hero-nav-link" onClick={(e) => { e.preventDefault(); setMobileMenuOpen(false); handleNavigate('home', 'portfolio'); }}>Project Gallery</a></li>
             <li><a href="#contacts" className="hero-nav-link" onClick={(e) => { e.preventDefault(); setMobileMenuOpen(false); handleNavigate('contacts'); }}>Contact us</a></li>
+            
+            <li className="mobile-only-cta-item">
+              <button className="hero-cta-btn mobile-cta-full" onClick={() => { setMobileMenuOpen(false); setIsModalOpen(true); }}>
+                Get Your Design <ChevronRight size={14} />
+              </button>
+            </li>
           </ul>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-            <button className="hero-cta-btn" onClick={() => setIsModalOpen(true)}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+            <button className="hero-cta-btn desktop-only-cta" onClick={() => setIsModalOpen(true)}>
               Get Your Design <ChevronRight size={14} />
             </button>
-            <button className="hero-mobile-toggle" onClick={() => setMobileMenuOpen(!mobileMenuOpen)}>
-              {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+            <button className="hero-mobile-toggle" onClick={() => setMobileMenuOpen(!mobileMenuOpen)} title="Toggle Navigation Menu">
+              {mobileMenuOpen ? <X size={22} color="#FFFFFF" /> : <Menu size={22} color="#FFFFFF" />}
             </button>
           </div>
         </header>

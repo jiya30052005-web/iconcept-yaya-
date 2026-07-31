@@ -306,6 +306,11 @@ export default function AboutUs({ onNavigate, onOpenModal }) {
           </a>
 
           <ul className={`pro-nav-menu ${mobileMenuOpen ? 'mobile-active' : ''}`}>
+            {mobileMenuOpen && (
+              <button className="mobile-menu-close-btn" onClick={() => setMobileMenuOpen(false)}>
+                <X size={28} color="#FFFFFF" />
+              </button>
+            )}
             <li>
               <a href="#home" className="pro-nav-link" onClick={(e) => { e.preventDefault(); setMobileMenuOpen(false); onNavigate('home'); }}>
                 HOME
@@ -331,15 +336,22 @@ export default function AboutUs({ onNavigate, onOpenModal }) {
                 CONTACT US
               </a>
             </li>
+
+            <li className="mobile-only-cta-item">
+              <button className="pro-cta-btn-pill mobile-cta-full" onClick={() => { setMobileMenuOpen(false); onOpenModal(); }}>
+                <span>GET YOUR DESIGN</span>
+                <ChevronRight size={14} />
+              </button>
+            </li>
           </ul>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
             <button className="pro-cta-btn-pill desktop-only-cta" onClick={onOpenModal}>
               <span>GET YOUR DESIGN</span>
               <ChevronRight size={14} />
             </button>
-            <button className="hero-mobile-toggle" onClick={() => setMobileMenuOpen(!mobileMenuOpen)}>
-              {mobileMenuOpen ? <X size={24} color="#FFFFFF" /> : <Menu size={24} color="#FFFFFF" />}
+            <button className="hero-mobile-toggle" onClick={() => setMobileMenuOpen(!mobileMenuOpen)} title="Toggle Navigation Menu">
+              {mobileMenuOpen ? <X size={22} color="#FFFFFF" /> : <Menu size={22} color="#FFFFFF" />}
             </button>
           </div>
         </header>
