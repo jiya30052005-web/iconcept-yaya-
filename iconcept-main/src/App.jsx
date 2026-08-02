@@ -177,6 +177,8 @@ export default function App() {
   const [formSubmitted, setFormSubmitted] = useState(false);
   const [formData, setFormData] = useState({ name: '', phone: '', spaceType: 'Residential', message: '' });
 
+  const [activeProjectIndex, setActiveProjectIndex] = useState(0);
+
   const portfolioSliderRef = useRef(null);
 
   const handleNavigate = (page, sectionId = null) => {
@@ -203,6 +205,18 @@ export default function App() {
   const filteredPortfolio = activeFilter === 'all'
     ? IMAGES.portfolio
     : IMAGES.portfolio.filter(item => item.category.toLowerCase() === activeFilter);
+
+  useEffect(() => {
+    setActiveProjectIndex(0);
+  }, [activeFilter]);
+
+  const handlePrevProject = () => {
+    setActiveProjectIndex((prev) => (prev === 0 ? filteredPortfolio.length - 1 : prev - 1));
+  };
+
+  const handleNextProject = () => {
+    setActiveProjectIndex((prev) => (prev === filteredPortfolio.length - 1 ? 0 : prev + 1));
+  };
 
   const scrollPortfolio = (direction) => {
     if (portfolioSliderRef.current) {
@@ -567,91 +581,134 @@ export default function App() {
       </section>
 
       {/* ==========================================================================
-          AWWWARDS-INSPIRED LUXURY MASONRY PROJECT GALLERY
+          3D COVERFLOW CAROUSEL SELECTED PROJECTS GALLERY (SINGLE VIEWPORT FIT)
           ========================================================================== */}
-      <section id="portfolio" className="awwwards-portfolio-section">
-        <div className="awwwards-portfolio-container">
-          {/* CURVED COMPACT SINGLE-LINE HEADER BLOCK */}
-          <div className="awwwards-header-block">
-            <div className="awwwards-curved-header-pill">
-              <div className="section-pill-tag-badge" style={{ margin: 0 }}>
-                <span className="gold-dot"></span>
-                <span>SELECTED PROJECTS</span>
-              </div>
-              <span className="curved-pill-divider"></span>
-              <h2 className="curved-pill-title">Selected Projects</h2>
-              <span className="curved-pill-counter">[ 08 WORKS ]</span>
-            </div>
+      <section id="portfolio" className="coverflow-portfolio-section single-viewport-section">
+        <div className="coverflow-section-header">
+          <div className="section-pill-tag-badge">
+            <span className="gold-dot"></span>
+            <span>SELECTED PROJECTS</span>
+          </div>
+          <h2 className="section-title coverflow-main-title">
+            Most Loved <span className="highlight-gold-text">Architectural Creations</span>
+          </h2>
 
-            {/* Filter Pills */}
-            <div className="awwwards-filter-wrapper">
-              <div className="awwwards-filter-pills">
-                {filterCategories.map(cat => (
-                  <button 
-                    key={cat} 
-                    className={`awwwards-filter-pill ${activeFilter === cat ? 'active' : ''}`}
-                    onClick={() => setActiveFilter(cat)}
-                  >
-                    {cat.toUpperCase()}
-                  </button>
-                ))}
-              </div>
-
-              {/* Mobile Arrows */}
-              <div className="awwwards-mobile-arrows">
-                <button className="awwwards-arrow-btn" onClick={() => scrollPortfolio('left')}>
-                  <ChevronLeft size={20} />
+          {/* Filter Pills */}
+          <div className="awwwards-filter-wrapper coverflow-filter-wrapper">
+            <div className="awwwards-filter-pills">
+              {filterCategories.map(cat => (
+                <button 
+                  key={cat} 
+                  className={`awwwards-filter-pill ${activeFilter === cat ? 'active' : ''}`}
+                  onClick={() => setActiveFilter(cat)}
+                >
+                  {cat.toUpperCase()}
                 </button>
-                <button className="awwwards-arrow-btn" onClick={() => scrollPortfolio('right')}>
-                  <ChevronRight size={20} />
-                </button>
-              </div>
+              ))}
             </div>
           </div>
+        </div>
 
-          {/* Symmetrical Project Cards Grid */}
-          <div className="awwwards-masonry-grid" ref={portfolioSliderRef}>
-            {filteredPortfolio.map(item => (
-              <div 
-                key={item.id} 
-                className="awwwards-project-card"
-                onClick={() => setIsModalOpen(true)}
-              >
-                <div className="awwwards-card-img-wrapper">
-                  <img src={item.img} alt={item.title} />
-                  
-                  {/* Floating Category Badge Top-Left */}
-                  <span className="awwwards-card-badge">
-                    {item.category.toUpperCase()} • {item.location.toUpperCase()}
-                  </span>
+        {/* 3D Cover Flow Stage */}
+        <div className="coverflow-stage-wrapper">
+          {/* Navigation Arrow Left */}
+          <button 
+            className="coverflow-arrow-btn coverflow-arrow-left" 
+            onClick={handlePrevProject}
+            aria-label="Previous Project"
+          >
+            <ChevronLeft size={20} />
+          </button>
 
-                  {/* Dark Gradient Overlay */}
-                  <div className="awwwards-card-overlay"></div>
+          {/* 3D Cards Container */}
+          <div className="coverflow-cards-container">
+            {filteredPortfolio.map((item, index) => {
+              const totalItems = filteredPortfolio.length;
+              let diff = index - activeProjectIndex;
 
-                  {/* Hover Floating Action Button */}
-                  <div className="awwwards-hover-action-btn">
-                    <span>VIEW PROJECT</span>
-                    <ArrowUpRight size={18} />
-                  </div>
+              // Circular wrap distance calculation
+              if (diff > totalItems / 2) diff -= totalItems;
+              if (diff < -totalItems / 2) diff += totalItems;
 
-                  {/* Card Content Overlay */}
-                  <div className="awwwards-card-info-content">
-                    <span className="awwwards-year-tag">{item.year}</span>
-                    <h3 className="awwwards-project-title">{item.title}</h3>
-                    <p className="awwwards-project-meta">{item.category} Architectural Design — {item.location}</p>
+              const isCenter = diff === 0;
+
+              // Card position class
+              let cardClass = 'coverflow-card';
+              if (isCenter) cardClass += ' center-card';
+              else if (diff === -1) cardClass += ' left-card-1';
+              else if (diff === 1) cardClass += ' right-card-1';
+              else if (diff === -2) cardClass += ' left-card-2';
+              else if (diff === 2) cardClass += ' right-card-2';
+              else cardClass += ' hidden-card';
+
+              return (
+                <div 
+                  key={item.id}
+                  className={cardClass}
+                  onClick={() => {
+                    if (isCenter) {
+                      setIsModalOpen(true);
+                    } else {
+                      setActiveProjectIndex(index);
+                    }
+                  }}
+                >
+                  <div className="coverflow-card-inner">
+                    {/* Top Pill Badge */}
+                    <div className="coverflow-card-badge">
+                      <span className="gold-dot"></span>
+                      <span>{item.category.toUpperCase()}</span>
+                    </div>
+
+                    {/* Image */}
+                    <img src={item.img} alt={item.title} className="coverflow-card-img" />
+
+                    {/* Gradient Overlay & Text Info */}
+                    <div className="coverflow-card-overlay"></div>
+                    <div className="coverflow-card-content">
+                      <span className="coverflow-card-year">{item.year} • {item.location}</span>
+                      <h3 className="coverflow-card-title">{item.title}</h3>
+                      <div className="coverflow-card-footer">
+                        <span className="coverflow-card-tag">{item.category} Design</span>
+                        <div className="coverflow-card-action">
+                          <span>EXPLORE</span>
+                          <ArrowUpRight size={12} />
+                        </div>
+                      </div>
+                    </div>
                   </div>
                 </div>
-              </div>
+              );
+            })}
+          </div>
+
+          {/* Navigation Arrow Right */}
+          <button 
+            className="coverflow-arrow-btn coverflow-arrow-right" 
+            onClick={handleNextProject}
+            aria-label="Next Project"
+          >
+            <ChevronRight size={20} />
+          </button>
+        </div>
+
+        {/* Compact Bottom Controls (Dots + View All) */}
+        <div className="coverflow-bottom-controls">
+          <div className="coverflow-dots-container">
+            {filteredPortfolio.map((_, idx) => (
+              <button
+                key={idx}
+                className={`coverflow-dot ${idx === activeProjectIndex ? 'active' : ''}`}
+                onClick={() => setActiveProjectIndex(idx)}
+                aria-label={`Go to slide ${idx + 1}`}
+              />
             ))}
           </div>
 
-          {/* View All Projects CTA Button */}
-          <div className="awwwards-cta-row">
-            <button className="awwwards-view-all-btn" onClick={() => setIsModalOpen(true)}>
-              <span>VIEW ALL PROJECTS</span>
-              <ArrowRight size={18} />
-            </button>
-          </div>
+          <button className="coverflow-compact-viewall-btn" onClick={() => setIsModalOpen(true)}>
+            <span>VIEW ALL</span>
+            <ArrowRight size={14} />
+          </button>
         </div>
       </section>
 
