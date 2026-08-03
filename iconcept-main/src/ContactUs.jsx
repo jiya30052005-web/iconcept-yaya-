@@ -94,17 +94,10 @@ export default function ContactUs({ onNavigate }) {
                 CONTACT US
               </a>
             </li>
-
-            <li className="mobile-only-cta-item">
-              <button className="pro-cta-btn-pill mobile-cta-full" onClick={() => { setMobileMenuOpen(false); scrollToTop(); }}>
-                <span>GET YOUR DESIGN</span>
-                <ChevronRight size={14} />
-              </button>
-            </li>
           </ul>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-            <button className="pro-cta-btn-pill desktop-only-cta" onClick={() => scrollToTop()}>
+            <button className="pro-cta-btn-pill" onClick={() => scrollToTop()}>
               <span>GET YOUR DESIGN</span>
               <ChevronRight size={14} />
             </button>

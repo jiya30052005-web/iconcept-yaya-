@@ -297,7 +297,7 @@ export default function AboutUs({ onNavigate, onOpenModal }) {
       {/* HERO BANNER MATCHING CONTACT US DESIGN & USER PHOTO EXACTLY */}
       <section 
         className="pro-hero-banner-new"
-        style={{ backgroundImage: `url(${aboutHeroPhoto})` }}
+        style={{ backgroundImage: `url('/about_bg_new.png')` }}
       >
         {/* Header embedded over background photo */}
         <header className="pro-hero-nav">
@@ -336,17 +336,10 @@ export default function AboutUs({ onNavigate, onOpenModal }) {
                 CONTACT US
               </a>
             </li>
-
-            <li className="mobile-only-cta-item">
-              <button className="pro-cta-btn-pill mobile-cta-full" onClick={() => { setMobileMenuOpen(false); onOpenModal(); }}>
-                <span>GET YOUR DESIGN</span>
-                <ChevronRight size={14} />
-              </button>
-            </li>
           </ul>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-            <button className="pro-cta-btn-pill desktop-only-cta" onClick={onOpenModal}>
+            <button className="pro-cta-btn-pill" onClick={onOpenModal}>
               <span>GET YOUR DESIGN</span>
               <ChevronRight size={14} />
             </button>

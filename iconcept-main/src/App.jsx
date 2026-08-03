@@ -1,21 +1,21 @@
-import React, { useState, useEffect, useRef } from 'react';
+﻿import { useState, useEffect, useRef } from 'react';
 import footerBanner from './assets/footer_banner_new.jpg';
 import AboutUs from './AboutUs';
 import ContactUs from './ContactUs';
-import { 
-  ChevronRight, 
+import ServicesPage from './ServicesPage';
+import {
+  ChevronRight,
   ChevronLeft,
-  X, 
-  Menu, 
-  Phone, 
-  Mail, 
-  MapPin, 
+  X,
+  Menu,
+  Phone,
+  Mail,
+  MapPin,
   Star,
   ArrowUp,
   ArrowRight,
   MessageCircle,
   CheckCircle2,
-  Sparkles,
   Palette,
   Building2,
   Home,
@@ -130,7 +130,7 @@ const SERVICES_DATA = [
     num: '02',
     title: 'Commercial Interior Design',
     desc: 'From corporate offices to boutique retail spaces and fine dining restaurants, we craft inspiring commercial environments that elevate your brand.',
-    img: 'https://iconceptinteriors.com/wp-content/uploads/2025/08/2-1.jpg',
+    img: '/hero_user_1.jpg',
     tag: 'Corporate & Retail'
   },
   {
@@ -138,7 +138,7 @@ const SERVICES_DATA = [
     num: '03',
     title: 'Residential Interior Design',
     desc: 'Bespoke home interiors for apartments, villas, and luxury residences crafted for warmth, comfort, elegance, and modern functional living.',
-    img: 'https://iconceptinteriors.com/wp-content/uploads/2025/08/2.jpg',
+    img: '/hero_user_2.jpg',
     tag: 'Luxury Living'
   },
   {
@@ -154,7 +154,7 @@ const SERVICES_DATA = [
     num: '05',
     title: 'Outdoor & Landscape Design',
     desc: 'Functional outdoor living areas, green terraces, balconies, and garden landscapes that blend nature seamlessly with interior architecture.',
-    img: 'https://iconceptinteriors.com/wp-content/uploads/2025/08/4.jpg',
+    img: '/hero_user_3.jpg',
     tag: 'Verdant Architecture'
   },
   {
@@ -170,7 +170,7 @@ const SERVICES_DATA = [
 export default function App() {
   const [currentPage, setCurrentPage] = useState('home');
   const [currentSlideIndex, setCurrentSlideIndex] = useState(0);
-  const [activeServiceIndex, setActiveServiceIndex] = useState(0);
+  const [activeServiceIndex, setActiveServiceIndex] = useState(2);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeFilter, setActiveFilter] = useState('all');
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -181,8 +181,13 @@ export default function App() {
 
   const portfolioSliderRef = useRef(null);
 
-  const handleNavigate = (page, sectionId = null) => {
+  const [selectedServiceIdx, setSelectedServiceIdx] = useState(0);
+
+  const handleNavigate = (page, sectionId = null, serviceIdx = 0) => {
     setCurrentPage(page);
+    if (serviceIdx !== undefined && serviceIdx !== null) {
+      setSelectedServiceIdx(serviceIdx);
+    }
     window.scrollTo({ top: 0, behavior: 'smooth' });
     if (sectionId && page === 'home') {
       setTimeout(() => {
@@ -247,6 +252,16 @@ export default function App() {
     return <AboutUs onNavigate={handleNavigate} onOpenModal={() => setIsModalOpen(true)} />;
   }
 
+  if (currentPage === 'services') {
+    return (
+      <ServicesPage
+        onNavigate={handleNavigate}
+        onOpenModal={() => setIsModalOpen(true)}
+        initialServiceIndex={selectedServiceIdx}
+      />
+    );
+  }
+
   if (currentPage === 'contacts') {
     return <ContactUs onNavigate={handleNavigate} />;
   }
@@ -269,10 +284,10 @@ export default function App() {
             )}
             <li><a href="#home" className={`hero-nav-link ${currentPage === 'home' ? 'active' : ''}`} onClick={(e) => { e.preventDefault(); setMobileMenuOpen(false); handleNavigate('home'); }}>Home</a></li>
             <li><a href="#about" className="hero-nav-link" onClick={(e) => { e.preventDefault(); setMobileMenuOpen(false); handleNavigate('about'); }}>About us</a></li>
-            <li><a href="#services" className="hero-nav-link" onClick={(e) => { e.preventDefault(); setMobileMenuOpen(false); handleNavigate('home', 'services'); }}>Our Services</a></li>
+            <li><a href="#services" className="hero-nav-link" onClick={(e) => { e.preventDefault(); setMobileMenuOpen(false); handleNavigate('services', null, 0); }}>Our Services</a></li>
             <li><a href="#portfolio" className="hero-nav-link" onClick={(e) => { e.preventDefault(); setMobileMenuOpen(false); handleNavigate('home', 'portfolio'); }}>Project Gallery</a></li>
             <li><a href="#contacts" className="hero-nav-link" onClick={(e) => { e.preventDefault(); setMobileMenuOpen(false); handleNavigate('contacts'); }}>Contact us</a></li>
-            
+
             <li className="mobile-only-cta-item">
               <button className="hero-cta-btn mobile-cta-full" onClick={() => { setMobileMenuOpen(false); setIsModalOpen(true); }}>
                 Get Your Design <ChevronRight size={14} />
@@ -292,7 +307,7 @@ export default function App() {
 
         {/* Ultra HD 2560x1440 16:9 Background Images */}
         {IMAGES.heroSlideshow.map((slide, idx) => (
-          <div 
+          <div
             key={idx}
             className="hero-single-cover-bg"
             style={{
@@ -321,8 +336,8 @@ export default function App() {
         {/* Dots Controls */}
         <div className="hero-slideshow-dots">
           {IMAGES.heroSlideshow.map((_, idx) => (
-            <button 
-              key={idx} 
+            <button
+              key={idx}
               className={`hero-dot-btn ${idx === currentSlideIndex ? 'active' : ''}`}
               onClick={() => setCurrentSlideIndex(idx)}
               title={`Slide ${idx + 1}`}
@@ -413,85 +428,95 @@ export default function App() {
       </section>
 
       {/* ══ EXACT MATCH SERVICES SECTION ══ */}
-      <section id="services" className="services-section premium-services-layout">
-        <div className="section-header-flex">
-          <div>
-            <div className="services-pill-tag-badge">
-              <span className="gold-dot"></span>
-              <span>OUR SERVICES</span>
-            </div>
-            <h2 className="section-title">
-              Transforming <span className="highlight-gold-text">Ideas Into</span> Exceptional Spaces
-            </h2>
+      <section id="services" className="services-section luxury-custom-services-section">
+        {/* Section Header */}
+        <div className="custom-services-header">
+          <div className="services-pill-tag-badge">
+            <span className="gold-dot"></span>
+            <span>OUR SERVICES</span>
           </div>
-          <p className="services-header-desc">
-            Step into our world of innovative design, where architectural and interior projects come to life with precision and creativity.
-          </p>
+          <h2 className="custom-services-title-allcaps">TRANSFORMING IDEAS INTO EXCEPTIONAL SPACES</h2>
+
+          <button
+            className="btn-view-all-services"
+            onClick={() => handleNavigate('services', null, 0)}
+          >
+            <span>VIEW ALL SERVICES</span>
+            <ChevronRight size={14} />
+          </button>
         </div>
 
-        <div className="services-interactive-wrapper">
-          {/* Left Column: Clean High-Def Photo Showcase */}
-          <div className="clean-photo-showcase">
-            <div className="clean-photo-frame">
-              <img 
-                key={activeServiceIndex}
-                src={activeService.img} 
-                alt={activeService.title} 
-                className="clean-service-img"
-              />
-              <div className="clean-photo-badge">
-                <span className="gold-dot"></span>
-                <span>{activeService.tag ? activeService.tag.toUpperCase() : 'ARCHITECTURE'}</span>
-              </div>
-            </div>
-
-            {/* Clean Minimal Text Below Photo */}
-            <div className="clean-photo-info">
-              <div className="clean-info-top">
-                <span className="clean-service-num">0{activeServiceIndex + 1} / 06</span>
-                <h3 className="clean-service-title">{activeService.title}</h3>
-              </div>
-              <p className="clean-service-desc">{activeService.desc}</p>
-            </div>
-          </div>
-
-          {/* Middle Column: Vertical Divider Line */}
-          <div className="services-vertical-divider" aria-hidden="true"></div>
-
-          {/* Right Column: Symmetrical Vertical List of 6 Services */}
-          <div className="services-symmetrical-list">
+        <div className="services-custom-grid">
+          {/* Left Column: Interactive List of Services */}
+          <div className="services-custom-list">
             {SERVICES_DATA.map((service, index) => {
               const ServiceIcon = service.icon;
               const isActive = activeServiceIndex === index;
               return (
-                <div 
-                  key={index} 
-                  className={`services-sym-item ${isActive ? 'active' : ''}`}
+                <div
+                  key={index}
+                  className={`service-list-row ${isActive ? 'active-row' : ''}`}
                   onMouseEnter={() => setActiveServiceIndex(index)}
                   onClick={() => {
                     setActiveServiceIndex(index);
-                    setIsModalOpen(true);
+                    handleNavigate('services', null, index);
                   }}
                 >
-                  <div className="services-sym-left">
-                    <div className="services-sym-icon">
-                      <ServiceIcon size={20} />
+                  <div className="service-row-left">
+                    <div className="service-row-icon-box">
+                      <ServiceIcon size={18} />
                     </div>
-                    <h3 className="services-sym-title">{service.title}</h3>
+                    <span className="service-row-title">{service.title}</span>
                   </div>
-                  
-                  <div className="services-sym-arrow-box">
-                    {isActive ? (
-                      <div className="sym-active-btn">
-                        <ArrowRight size={16} />
-                      </div>
-                    ) : (
-                      <ArrowUpRight size={18} className="sym-inactive-arrow" />
-                    )}
+
+                  <div className="service-row-arrow-box">
+                    <ChevronRight size={14} />
                   </div>
                 </div>
               );
             })}
+          </div>
+
+          {/* Right Column: Featured Card for Active Service */}
+          <div className="service-card-feature">
+            {/* Top Photo Frame */}
+            <div className="service-card-image-wrapper">
+              <img
+                key={activeServiceIndex}
+                src={activeService.img}
+                alt={activeService.title}
+                className="service-card-img"
+              />
+              <div className="service-card-tag-pill">
+                <span>{activeService.tag ? activeService.tag.toUpperCase() : 'ARCHITECTURE'}</span>
+              </div>
+            </div>
+
+            {/* Bottom Dark Card Container */}
+            <div className="service-card-dark-body">
+              {/* Header Badge: Icon + SERVICE 0X */}
+              <div className="service-card-meta">
+                <ActiveServiceIcon size={18} className="meta-gold-icon" />
+                <span className="meta-gold-text">SERVICE 0{activeServiceIndex + 1}</span>
+              </div>
+
+              {/* Title */}
+              <h3 className="service-card-title">{activeService.title}</h3>
+
+              {/* Description */}
+              <p className="service-card-description">{activeService.desc}</p>
+
+              {/* Bottom Actions Row */}
+              <div className="service-card-footer">
+                <button
+                  className="service-card-up-btn"
+                  onClick={scrollToTop}
+                  title="Scroll to top"
+                >
+                  <ArrowUp size={16} />
+                </button>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -597,8 +622,8 @@ export default function App() {
           <div className="awwwards-filter-wrapper coverflow-filter-wrapper">
             <div className="awwwards-filter-pills">
               {filterCategories.map(cat => (
-                <button 
-                  key={cat} 
+                <button
+                  key={cat}
                   className={`awwwards-filter-pill ${activeFilter === cat ? 'active' : ''}`}
                   onClick={() => setActiveFilter(cat)}
                 >
@@ -612,8 +637,8 @@ export default function App() {
         {/* 3D Cover Flow Stage */}
         <div className="coverflow-stage-wrapper">
           {/* Navigation Arrow Left */}
-          <button 
-            className="coverflow-arrow-btn coverflow-arrow-left" 
+          <button
+            className="coverflow-arrow-btn coverflow-arrow-left"
             onClick={handlePrevProject}
             aria-label="Previous Project"
           >
@@ -642,7 +667,7 @@ export default function App() {
               else cardClass += ' hidden-card';
 
               return (
-                <div 
+                <div
                   key={item.id}
                   className={cardClass}
                   onClick={() => {
@@ -683,8 +708,8 @@ export default function App() {
           </div>
 
           {/* Navigation Arrow Right */}
-          <button 
-            className="coverflow-arrow-btn coverflow-arrow-right" 
+          <button
+            className="coverflow-arrow-btn coverflow-arrow-right"
             onClick={handleNextProject}
             aria-label="Next Project"
           >
@@ -753,10 +778,10 @@ export default function App() {
 
       {/* ══ PRE-FOOTER BANNER WITH GRADIENT MASK & CENTERED LOGO OVERLAY ══ */}
       <div className="footer-banner-section" onClick={() => setIsModalOpen(true)}>
-        <img 
-          src={footerBanner} 
-          alt="iConcept Interiors" 
-          className="footer-banner-img" 
+        <img
+          src={footerBanner}
+          alt="iConcept Interiors"
+          className="footer-banner-img"
         />
         <div className="footer-banner-mask"></div>
         <div className="footer-banner-center-content">
@@ -829,12 +854,12 @@ export default function App() {
                 </a>
                 <a href="https://pinterest.com" target="_blank" rel="noopener noreferrer" className="footer-social-icon-circle" title="Pinterest">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M12 0C5.37 0 0 5.37 0 12c0 5.08 3.16 9.42 7.63 11.17-.11-.95-.2-2.41.04-3.45.22-.94 1.42-6.02 1.42-6.02s-.36-.72-.36-1.78c0-1.67.97-2.92 2.17-2.92 1.02 0 1.52.77 1.52 1.69 0 1.03-.66 2.57-1 3.99-.28 1.19.6 2.16 1.77 2.16 2.13 0 3.77-2.25 3.77-5.49 0-2.87-2.06-4.88-5.01-4.88-3.41 0-5.42 2.56-5.42 5.2 0 1.03.4 2.13.9 2.74.1.12.11.23.08.35-.09.38-.3.1.22-.34 1.39-.06.23-.2.31-.44.22-1.66-.77-2.7-3.21-2.7-5.17 0-4.2 3.06-8.07 8.81-8.07 4.63 0 8.23 3.3 8.23 7.71 0 4.6-2.9 8.3-6.93 8.3-1.35 0-2.62-.7-3.06-1.54l-.83 3.17c-.3 1.16-1.12 2.61-1.67 3.49C9.7 23.82 10.83 24 12 24c6.63 0 12-5.37 12-12S18.63 0 12 0z"/>
+                    <path d="M12 0C5.37 0 0 5.37 0 12c0 5.08 3.16 9.42 7.63 11.17-.11-.95-.2-2.41.04-3.45.22-.94 1.42-6.02 1.42-6.02s-.36-.72-.36-1.78c0-1.67.97-2.92 2.17-2.92 1.02 0 1.52.77 1.52 1.69 0 1.03-.66 2.57-1 3.99-.28 1.19.6 2.16 1.77 2.16 2.13 0 3.77-2.25 3.77-5.49 0-2.87-2.06-4.88-5.01-4.88-3.41 0-5.42 2.56-5.42 5.2 0 1.03.4 2.13.9 2.74.1.12.11.23.08.35-.09.38-.3.1.22-.34 1.39-.06.23-.2.31-.44.22-1.66-.77-2.7-3.21-2.7-5.17 0-4.2 3.06-8.07 8.81-8.07 4.63 0 8.23 3.3 8.23 7.71 0 4.6-2.9 8.3-6.93 8.3-1.35 0-2.62-.7-3.06-1.54l-.83 3.17c-.3 1.16-1.12 2.61-1.67 3.49C9.7 23.82 10.83 24 12 24c6.63 0 12-5.37 12-12S18.63 0 12 0z" />
                   </svg>
                 </a>
                 <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" className="footer-social-icon-circle" title="LinkedIn">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+                    <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
                   </svg>
                 </a>
               </div>
@@ -874,17 +899,17 @@ export default function App() {
 
       {/* Floating Action Buttons (Right Side Stack) */}
       <div className="floating-actions-stack-right">
-        <a 
-          href="https://wa.me/919021703030" 
-          target="_blank" 
-          rel="noopener noreferrer" 
+        <a
+          href="https://wa.me/919021703030"
+          target="_blank"
+          rel="noopener noreferrer"
           className="whatsapp-float-btn"
           title="Chat on WhatsApp"
         >
           <MessageCircle size={24} />
         </a>
 
-        <button 
+        <button
           className="scroll-top-float-btn"
           onClick={scrollToTop}
           title="Scroll to Top"
@@ -910,10 +935,10 @@ export default function App() {
                 <form onSubmit={handleFormSubmit}>
                   <div className="form-group">
                     <label className="form-label">Full Name</label>
-                    <input 
-                      type="text" 
-                      className="form-input" 
-                      required 
+                    <input
+                      type="text"
+                      className="form-input"
+                      required
                       placeholder="Your Name"
                       value={formData.name}
                       onChange={e => setFormData({ ...formData, name: e.target.value })}
@@ -922,10 +947,10 @@ export default function App() {
 
                   <div className="form-group">
                     <label className="form-label">Phone Number</label>
-                    <input 
-                      type="tel" 
-                      className="form-input" 
-                      required 
+                    <input
+                      type="tel"
+                      className="form-input"
+                      required
                       placeholder="+91 9021703030"
                       value={formData.phone}
                       onChange={e => setFormData({ ...formData, phone: e.target.value })}
@@ -934,7 +959,7 @@ export default function App() {
 
                   <div className="form-group">
                     <label className="form-label">Project Scope</label>
-                    <select 
+                    <select
                       className="form-select"
                       value={formData.spaceType}
                       onChange={e => setFormData({ ...formData, spaceType: e.target.value })}
