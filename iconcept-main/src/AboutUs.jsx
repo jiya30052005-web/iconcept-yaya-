@@ -156,63 +156,72 @@ const ROADMAP_MILESTONES = [
     tag: 'Foundation',
     title: 'The Genesis of iConcept Interiors',
     desc: 'Founded by Sameer Agrawal with a vision to redefine interior architecture, delivering bespoke luxury residential projects across Central India.',
-    metric: 'Est. 2016'
+    metric: 'Est. 2016',
+    bgImg: '/hero_user_3.jpg'
   },
   {
     year: '2018',
     tag: 'Commercial Landmark',
     title: 'FOAID Award & High-Profile Retail',
     desc: 'Expanded into high-profile commercial interior projects, winning runner-up honors at the Prestigious FOAID Design Awards in Mumbai.',
-    metric: 'FOAID Winner'
+    metric: 'FOAID Winner',
+    bgImg: '/hero_user_1.jpg'
   },
   {
     year: '2019',
     tag: 'Rapid Execution',
     title: 'Fine Dining Restaurant (35-Day Delivery)',
     desc: 'Transformed a 2,500 sq.ft. space into a premier fine dining establishment from concept design to inauguration in just 35 days.',
-    metric: '35 Days'
+    metric: '35 Days',
+    bgImg: '/hero_luxury_2.jpg'
   },
   {
     year: '2020',
     tag: 'Multi-City Expansion',
     title: 'IDEA Award & Pune Expansion',
     desc: 'Scaled operations to Pune & Mumbai, earning the IDEA Design Award for luxury villa interiors and architectural excellence.',
-    metric: 'IDEA Award'
+    metric: 'IDEA Award',
+    bgImg: '/hero_user_2.jpg'
   },
   {
     year: '2022',
     tag: 'Iconic Retail',
     title: 'Haldiram’s 2-Floor Flagship Store',
     desc: 'Executed Haldiram’s landmark 2-floor commercial experience center within 1.5 months alongside 10+ turnkey luxury interior projects.',
-    metric: '1.5 Months'
+    metric: '1.5 Months',
+    bgImg: '/hero_luxury_3.jpg'
   },
   {
     year: '2023',
     tag: 'Record Delivery',
     title: '15+ Luxury Villas & Dual Design Awards',
     desc: 'Delivered over 15 luxury residential villas & penthouses in a single year, capturing dual IDEA Design Awards for residential and commercial excellence.',
-    metric: '15+ Projects'
+    metric: '15+ Projects',
+    bgImg: '/hero_custom_1.jpg'
   },
   {
     year: '2024',
     tag: 'Mega Turnkey',
     title: '15-Acre Resort & Samsung Corporate HQ',
     desc: 'Planned & executed a 15-acre resort & 20,000 sq.ft. farmhouse in 40 days; delivered Samsung’s 2,600 sq.ft. Corporate Headquarters in Nagpur in 1.5 months.',
-    metric: '15-Acre Site'
+    metric: '15-Acre Site',
+    bgImg: '/about_bg_new.png'
   },
   {
     year: '2025',
     tag: 'Innovation Era',
     title: '3D Spatial VR & Sustainable Material Integration',
     desc: 'Pioneered 3D spatial pre-visualization & eco-sustainable material sourcing across 25+ premium residential and commercial developments.',
-    metric: '25+ Sites'
+    metric: '25+ Sites',
+    bgImg: '/hero_user_1.jpg'
   },
   {
     year: '2026',
     tag: 'Decade Landmark',
     title: '10 Years of Excellence (100+ Turnkey Projects)',
     desc: 'Celebrating a decade of architectural mastery with over 100+ completed turnkey luxury projects across India.',
-    metric: '100+ Delivered'
+    metric: '100+ Delivered',
+    bgImg: '/hero_user_3.jpg'
   }
 ];
 
@@ -609,6 +618,11 @@ export default function AboutUs({ onNavigate, onOpenModal }) {
           <div 
             className="roadmap-active-panel-box" 
             key={activeRoadmapYearIndex}
+            style={{
+              backgroundImage: `linear-gradient(180deg, rgba(22, 14, 11, 0.82) 0%, rgba(22, 14, 11, 0.95) 100%), url(${ROADMAP_MILESTONES[activeRoadmapYearIndex].bgImg})`,
+              backgroundSize: 'cover',
+              backgroundPosition: 'center'
+            }}
           >
             <div className="roadmap-panel-left">
               <span className="roadmap-giant-watermark-year">{ROADMAP_MILESTONES[activeRoadmapYearIndex].year}</span>

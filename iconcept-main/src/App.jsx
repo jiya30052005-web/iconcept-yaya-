@@ -1,4 +1,4 @@
-﻿import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import footerBanner from './assets/footer_banner_new.jpg';
 import AboutUs from './AboutUs';
 import ContactUs from './ContactUs';
@@ -287,16 +287,10 @@ export default function App() {
             <li><a href="#services" className="hero-nav-link" onClick={(e) => { e.preventDefault(); setMobileMenuOpen(false); handleNavigate('services', null, 0); }}>Our Services</a></li>
             <li><a href="#portfolio" className="hero-nav-link" onClick={(e) => { e.preventDefault(); setMobileMenuOpen(false); handleNavigate('home', 'portfolio'); }}>Project Gallery</a></li>
             <li><a href="#contacts" className="hero-nav-link" onClick={(e) => { e.preventDefault(); setMobileMenuOpen(false); handleNavigate('contacts'); }}>Contact us</a></li>
-
-            <li className="mobile-only-cta-item">
-              <button className="hero-cta-btn mobile-cta-full" onClick={() => { setMobileMenuOpen(false); setIsModalOpen(true); }}>
-                Get Your Design <ChevronRight size={14} />
-              </button>
-            </li>
           </ul>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-            <button className="hero-cta-btn desktop-only-cta" onClick={() => setIsModalOpen(true)}>
+            <button className="hero-cta-btn" onClick={() => setIsModalOpen(true)}>
               Get Your Design <ChevronRight size={14} />
             </button>
             <button className="hero-mobile-toggle" onClick={() => setMobileMenuOpen(!mobileMenuOpen)} title="Toggle Navigation Menu">

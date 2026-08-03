@@ -2757,7 +2757,9 @@ h1, h2, h3, h4 {
 
 .highlight-gold-text {
   color: var(--primary-gold-dark);
-  font-weight: 400;
+  font-style: normal;
+  font-weight: 500;
+  font-family: inherit;
 }
 
 .services-header-desc {
@@ -3009,11 +3011,12 @@ h1, h2, h3, h4 {
   margin-bottom: 0.85rem;
 }
 
-/* Golden text highlight for How We Work */
+/* Golden text highlight for section titles */
 .highlight-gold-text {
   color: var(--primary-gold-dark);
-  font-style: italic;
-  font-weight: 400;
+  font-style: normal;
+  font-weight: 500;
+  font-family: inherit;
 }
 
 .methodology-header-desc {
@@ -4384,9 +4387,9 @@ a.footer-contact-clean-item:hover {
 
 .pro-nav-link {
   font-family: var(--font-display);
-  font-size: 0.76rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: rgba(255, 255, 255, 0.85);
   text-decoration: none;
@@ -5905,11 +5908,13 @@ a.footer-contact-clean-item:hover {
 }
 
 .open-nav-link {
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   color: var(--color-espresso, #34150F);
   text-decoration: none;
-  font-size: 0.85rem;
-  font-weight: 600;
-  letter-spacing: 0.05em;
   white-space: nowrap;
   transition: var(--transition-smooth);
 }
@@ -6713,19 +6718,27 @@ a.footer-contact-clean-item:hover {
 
 .year-track-btn {
   background: #FFFFFF;
-  border: 1px solid rgba(211, 152, 88, 0.35);
-  color: var(--color-espresso);
-  padding: 0.45rem 1.1rem;
+  border: 1.5px solid rgba(211, 152, 88, 0.4);
+  color: #34150F;
+  padding: 0.5rem 1.25rem;
   border-radius: 9999px;
   font-family: var(--font-display);
-  font-size: 0.78rem;
+  font-size: 0.82rem;
   font-weight: 600;
   cursor: pointer;
   display: flex;
   align-items: center;
-  gap: 0.4rem;
+  gap: 0.45rem;
   transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-  box-shadow: 0 4px 12px rgba(43, 28, 23, 0.05);
+  box-shadow: 0 4px 15px rgba(43, 28, 23, 0.06);
+}
+
+.year-btn-text {
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #34150F;
+  transition: color 0.3s ease;
 }
 
 .year-btn-dot {
@@ -6738,20 +6751,30 @@ a.footer-contact-clean-item:hover {
 
 .year-track-btn:hover {
   border-color: var(--primary-gold-dark);
-  color: var(--primary-gold-dark);
   transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(211, 152, 88, 0.25);
+}
+
+.year-track-btn:hover .year-btn-text {
+  color: var(--primary-gold-dark);
 }
 
 .year-track-btn.active-year-btn {
-  background-color: #241A16;
-  color: #FFFFFF;
-  border-color: #241A16;
-  box-shadow: 0 8px 25px rgba(36, 26, 22, 0.25);
+  background: #FFFFFF;
+  border: 2.5px solid var(--primary-gold-dark);
+  box-shadow: 0 8px 25px rgba(211, 152, 88, 0.35);
+  transform: scale(1.1) translateY(-2px);
+}
+
+.year-track-btn.active-year-btn .year-btn-text {
+  color: var(--primary-gold-dark);
+  font-weight: 700;
 }
 
 .year-track-btn.active-year-btn .year-btn-dot {
-  background-color: #D39858;
-  box-shadow: 0 0 8px #D39858;
+  background-color: var(--primary-gold-dark);
+  box-shadow: 0 0 10px rgba(211, 152, 88, 0.8);
+  transform: scale(1.4);
 }
 
 /* Smooth Active Panel Card */
