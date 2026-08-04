@@ -188,7 +188,8 @@ export default function ContactUs({ onNavigate }) {
                 <div className="pro-icon-box"><Clock size={18} /></div>
                 <div>
                   <span className="pro-matrix-label">STUDIO HOURS</span>
-                  <p className="pro-matrix-val">Mon — Sat: 10:00 AM – 8:00 PM IST</p>
+                  <p className="pro-matrix-val">Mon — Fri: 10:00 AM – 6:30 PM IST</p>
+                  <p className="pro-matrix-val">Sat: 10:00 AM – 4:00 PM IST</p>
                 </div>
               </div>
 
@@ -288,6 +289,43 @@ export default function ContactUs({ onNavigate }) {
                     />
                   </div>
                 </div>
+
+                {/* CITY & LOCATION */}
+<div className="pro-field-row">
+  <div className="pro-field-group">
+    <label className="pro-label">CITY *</label>
+    <input
+      type="text"
+      required
+      placeholder="Enter Your City"
+      className="pro-input"
+      value={formValues.city}
+      onChange={e =>
+        setFormValues({
+          ...formValues,
+          city: e.target.value
+        })
+      }
+    />
+  </div>
+
+  <div className="pro-field-group">
+    <label className="pro-label">LOCATION / AREA *</label>
+    <input
+      type="text"
+      required
+      placeholder="Area / Locality"
+      className="pro-input"
+      value={formValues.location}
+      onChange={e =>
+        setFormValues({
+          ...formValues,
+          location: e.target.value
+        })
+      }
+    />
+  </div>
+</div>
 
                 {/* YOUR MESSAGE */}
                 <div className="pro-field-group">
