@@ -167,6 +167,81 @@ const SERVICES_DATA = [
   }
 ];
 
+const METHODOLOGY_STEPS = [
+  {
+    num: '01',
+    phase: 'PHASE 01',
+    title: 'Understanding Requirement & Planning',
+    subtitle: 'Strategic Spatial Blueprint',
+    desc: 'Deep dive into project vision, spatial requirements, lifestyle preferences, architectural scope, and strategic execution timeline.',
+    img: '/hero_luxury_1.jpg',
+    highlights: ['Lifestyle & Space Audit', 'Architectural Feasibility', 'Execution Timeline']
+  },
+  {
+    num: '02',
+    phase: 'PHASE 02',
+    title: '2D / 3D Design',
+    subtitle: 'Precision Architectural Visualization',
+    desc: 'Developing precision 2D floor plans, lighting schematics, structural layouts, and ultra-high-definition 3D renders.',
+    img: '/hero_luxury_2.jpg',
+    highlights: ['2D Floor Zoning', 'Photorealistic 3D Renders', 'Custom Joinery Specs']
+  },
+  {
+    num: '03',
+    phase: 'PHASE 03',
+    title: 'Design Presentation',
+    subtitle: 'Interactive Client Review',
+    desc: 'Interactive 3D walkthrough presentation, tactile material mood-board review, design refinement, and sign-off.',
+    img: '/hero_luxury_3.jpg',
+    highlights: ['3D Virtual Walkthrough', 'Tactile Material Samples', 'Final Concept Approval']
+  },
+  {
+    num: '04',
+    phase: 'PHASE 04',
+    title: 'Site Fitout',
+    subtitle: 'Precision Structural Execution',
+    desc: 'Turnkey site execution, electrical/plumbing conduits, civil masonry, custom wall panelling, and HVAC integration.',
+    img: '/hero_custom_1.jpg',
+    highlights: ['Civil & Structural Work', 'Conduits & Electricals', 'Custom Wall Panelling']
+  },
+  {
+    num: '05',
+    phase: 'PHASE 05',
+    title: 'Material Selection',
+    subtitle: 'Luxury Curation & Sourcing',
+    desc: 'Curating imported Italian marbles, bespoke wood joinery veneers, solid brass architectural hardware, and artisan fabrics.',
+    img: '/hero_luxury_1.jpg',
+    highlights: ['Imported Italian Marble', 'Bespoke Joinery Veneers', 'Solid Brass Hardware']
+  },
+  {
+    num: '06',
+    phase: 'PHASE 06',
+    title: 'Quality Check',
+    subtitle: '50+ Point Quality Certification',
+    desc: 'Rigorous 50+ point quality audits, laser level alignment verification, surface finish checks, and zero-defect assurance.',
+    img: '/hero_luxury_2.jpg',
+    highlights: ['50+ Point Quality Audit', 'Laser Alignment Check', 'Zero-Defect Certification']
+  },
+  {
+    num: '07',
+    phase: 'PHASE 07',
+    title: 'Delivery',
+    subtitle: 'White-Glove Turnkey Handover',
+    desc: 'White-glove turnkey handover, post-handover space orientation, deep cleaning, and lifetime structural warranty.',
+    img: '/hero_luxury_3.jpg',
+    highlights: ['White-Glove Handover', 'Deep Clean & Polishing', 'Lifetime Structural Warranty']
+  }
+];
+const getSemiCircleNodePos = (index, total = 7, R = 165, cx = 250, cy = 210) => {
+  const angleDeg = 180 - (index * 180) / (total - 1);
+  const rad = (angleDeg * Math.PI) / 180;
+  return {
+    x: cx + R * Math.cos(rad),
+    y: cy - R * Math.sin(rad),
+    angleDeg
+  };
+};
+
 export default function App() {
   const [currentPage, setCurrentPage] = useState('home');
   const [currentSlideIndex, setCurrentSlideIndex] = useState(0);
@@ -175,13 +250,61 @@ export default function App() {
   const [activeFilter, setActiveFilter] = useState('all');
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [formSubmitted, setFormSubmitted] = useState(false);
-  const [formData, setFormData] = useState({ name: '', phone: '', spaceType: 'Residential', message: '' });
+  const [formData, setFormData] = useState({ name: '', phone: '', spaceType: 'Residential Interior', area: '500 - 1000 sq ft', budget: '15 - 30 Lakh' });
 
   const [activeProjectIndex, setActiveProjectIndex] = useState(0);
 
   const portfolioSliderRef = useRef(null);
 
   const [selectedServiceIdx, setSelectedServiceIdx] = useState(0);
+  const statsRef = useRef(null);
+
+  const [activeMethodologyStep, setActiveMethodologyStep] = useState(0);
+  const [methodology3DTilt, setMethodology3DTilt] = useState({ x: 0, y: 0 });
+  const [isPieAutoPlaying, setIsPieAutoPlaying] = useState(false);
+
+  useEffect(() => {
+    let timer;
+    if (isPieAutoPlaying) {
+      timer = setInterval(() => {
+        setActiveMethodologyStep((prev) => (prev + 1) % 7);
+      }, 3500);
+    }
+    return () => clearInterval(timer);
+  }, [isPieAutoPlaying]);
+
+  const handleMethodologyMouseMove = (e) => {
+    const card = e.currentTarget;
+    const rect = card.getBoundingClientRect();
+    const x = e.clientX - rect.left - rect.width / 2;
+    const y = e.clientY - rect.top - rect.height / 2;
+    setMethodology3DTilt({
+      x: (y / (rect.height / 2)) * -12,
+      y: (x / (rect.width / 2)) * 12
+    });
+  };
+
+  const handleMethodologyMouseLeave = () => {
+    setMethodology3DTilt({ x: 0, y: 0 });
+  };
+
+  // Real-time smooth scroll listener for mirror glass ambient reflection
+  useEffect(() => {
+    const handleScroll = () => {
+      if (!statsRef.current) return;
+      const rect = statsRef.current.getBoundingClientRect();
+      const windowHeight = window.innerHeight;
+      const progress = (windowHeight - rect.top) / (windowHeight + rect.height);
+      if (progress >= -0.2 && progress <= 1.2) {
+        const shinePos = (progress - 0.5) * 80;
+        statsRef.current.style.setProperty('--shine-pos', `${shinePos}%`);
+      }
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    handleScroll();
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, [currentPage]);
 
   const handleNavigate = (page, sectionId = null, serviceIdx = 0) => {
     setCurrentPage(page);
@@ -240,7 +363,7 @@ export default function App() {
     setTimeout(() => {
       setFormSubmitted(false);
       setIsModalOpen(false);
-      setFormData({ name: '', phone: '', spaceType: 'Residential', message: '' });
+      setFormData({ name: '', phone: '', spaceType: 'Residential Interior', area: '500 - 1000 sq ft', budget: '15 - 30 Lakh' });
     }, 2500);
   };
 
@@ -368,13 +491,17 @@ export default function App() {
           </div>
 
           {/* UNIQUE LUXURY ARCHITECTURAL STATS SHOWCASE (NON-GENERIC GRID) */}
-          <div className="unique-stats-showcase">
+          <div className="unique-stats-showcase" ref={statsRef}>
             <div className="stats-pillars-row">
               {/* Pillar 1: YEARS OF EXCELLENCE */}
-              <div className="stat-pillar-card">
+              <div className="stat-pillar-card mirror-tech-card">
+                <div className="mirror-card-shine"></div>
                 <div className="stat-pillar-top">
-                  <span className="stat-highlight-badge">YEARS OF EXCELLENCE</span>
-                  <span className="stat-huge-num">8+</span>
+                  <span className="stat-highlight-badge">
+                    <span className="badge-mirror-dot"></span>
+                    YEARS OF EXCELLENCE
+                  </span>
+                  <span className="stat-huge-num">9+</span>
                 </div>
                 <p className="stat-pillar-desc">
                   Years into reimagining spaces & rewriting the rules of interior architecture.
@@ -382,9 +509,13 @@ export default function App() {
               </div>
 
               {/* Pillar 2: MASTER CRAFTSMEN */}
-              <div className="stat-pillar-card">
+              <div className="stat-pillar-card mirror-tech-card">
+                <div className="mirror-card-shine"></div>
                 <div className="stat-pillar-top">
-                  <span className="stat-highlight-badge">MASTER CRAFTSMEN</span>
+                  <span className="stat-highlight-badge">
+                    <span className="badge-mirror-dot"></span>
+                    MASTER CRAFTSMEN
+                  </span>
                   <span className="stat-huge-num">20+</span>
                 </div>
                 <p className="stat-pillar-desc">
@@ -393,9 +524,13 @@ export default function App() {
               </div>
 
               {/* Pillar 3: COMPLETED PROJECTS */}
-              <div className="stat-pillar-card">
+              <div className="stat-pillar-card mirror-tech-card">
+                <div className="mirror-card-shine"></div>
                 <div className="stat-pillar-top">
-                  <span className="stat-highlight-badge">COMPLETED PROJECTS</span>
+                  <span className="stat-highlight-badge">
+                    <span className="badge-mirror-dot"></span>
+                    COMPLETED PROJECTS
+                  </span>
                   <span className="stat-huge-num">250+</span>
                 </div>
                 <p className="stat-pillar-desc">
@@ -515,7 +650,7 @@ export default function App() {
         </div>
       </section>
 
-      {/* ══ iCONCEPT METHODOLOGY ══ */}
+      {/* ══ iCONCEPT METHODOLOGY: 180° LUXURY SEMI-CIRCLE ARCH PROCESS ══ */}
       <section className="work-section blended-work-section methodology-theme-section">
         <div className="section-header-flex">
           <div>
@@ -524,78 +659,228 @@ export default function App() {
               <span>iCONCEPT METHODOLOGY</span>
             </div>
             <h2 className="section-title">
-              Crafting Spaces That Inspire. <span className="highlight-gold-text">How We Work</span>
+              Crafting Spaces That Inspire. <span className="highlight-gold-text">Our 7-Step Arch Process</span>
             </h2>
           </div>
           <p className="methodology-header-desc">
-            Our 4-step architectural design methodology ensures precision, elegance, and seamless execution from initial concept to final delivery.
+            Explore our 7-step high-tech architectural methodology. Click any node on the 180° Arch or step pill below to inspect the phase.
           </p>
         </div>
 
-        <div className="methodology-cards-grid">
-          {/* STEP 01 */}
-          <div className="methodology-card image-card">
-            <div className="method-card-bg-img" style={{ backgroundImage: `url('/hero_luxury_1.jpg')` }}></div>
-            <div className="method-card-overlay"></div>
-            <div className="method-card-content">
-              <div className="method-card-top-row">
-                <span className="method-step-num">01</span>
-                <span className="method-step-label">PHASE 01</span>
-              </div>
-              <div className="method-card-body">
-                <h3 className="method-card-title">Understand</h3>
-                <p className="method-card-text">Deep dive into your lifestyle, aesthetic vision, space requirements, and functional preferences.</p>
-              </div>
+        {/* 180° Semi-Circle Arch Dial + Luxury Showcase Stage Grid */}
+        <div className="arch-methodology-stage-grid">
+          {/* Left Column: 180° Semi-Circle Dial Visualizer */}
+          <div className="arch-dial-3d-stage">
+            <div className="arch-ambient-glow"></div>
+            
+            <div className="arch-dial-viewport">
+              <svg viewBox="0 0 500 270" className="arch-dial-svg">
+                <defs>
+                  <linearGradient id="archGoldGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stopColor="#B57D40" />
+                    <stop offset="50%" stopColor="#D39858" />
+                    <stop offset="100%" stopColor="#FFFFFF" />
+                  </linearGradient>
+                  <filter id="nodeGlowFilter" x="-30%" y="-30%" width="160%" height="160%">
+                    <feGaussianBlur stdDeviation="5" result="blur" />
+                    <feComposite in="SourceGraphic" in2="blur" operator="over" />
+                  </filter>
+                </defs>
+
+                {/* Outer Decorative Track */}
+                <path d="M 70 210 A 180 180 0 0 1 430 210" fill="none" stroke="rgba(211,152,88,0.2)" strokeWidth="1.5" strokeDasharray="6 6" />
+                
+                {/* Base 180° Semi-Circle Arch Track */}
+                <path d="M 85 210 A 165 165 0 0 1 415 210" fill="none" stroke="#E2D7CC" strokeWidth="4" strokeLinecap="round" />
+                
+                {/* Active Progress Laser Arc along the 180° Semi-Circle */}
+                <path 
+                  d="M 85 210 A 165 165 0 0 1 415 210" 
+                  fill="none" 
+                  stroke="url(#archGoldGrad)" 
+                  strokeWidth="5" 
+                  strokeLinecap="round" 
+                  strokeDasharray="518.36"
+                  strokeDashoffset={518.36 - (activeMethodologyStep / 6) * 518.36}
+                  style={{ transition: 'stroke-dashoffset 0.6s cubic-bezier(0.16, 1, 0.3, 1)' }}
+                  filter="url(#nodeGlowFilter)"
+                />
+
+                {/* 7 Interactive Nodes positioned along the 180° Arch */}
+                {METHODOLOGY_STEPS.map((step, idx) => {
+                  const isActive = activeMethodologyStep === idx;
+                  const pos = getSemiCircleNodePos(idx, 7, 165, 250, 210);
+
+                  return (
+                    <g 
+                      key={step.num}
+                      className={`arch-node-item ${isActive ? 'active-arch-node' : ''}`}
+                      onClick={() => setActiveMethodologyStep(idx)}
+                      style={{ cursor: 'pointer' }}
+                    >
+                      {/* Active Outer Pulsing Ring */}
+                      {isActive && (
+                        <circle 
+                          cx={pos.x} 
+                          cy={pos.y} 
+                          r="22" 
+                          fill="rgba(211, 152, 88, 0.25)" 
+                          stroke="var(--primary-gold, #D39858)" 
+                          strokeWidth="1.5" 
+                          className="arch-node-pulse-ring" 
+                        />
+                      )}
+                      
+                      {/* Node Circle Orb */}
+                      <circle 
+                        cx={pos.x} 
+                        cy={pos.y} 
+                        r={isActive ? "15" : "11"} 
+                        fill={isActive ? "#B57D40" : "#FFFFFF"} 
+                        stroke={isActive ? "#FFFFFF" : "#C4B6A6"} 
+                        strokeWidth={isActive ? "3" : "2"} 
+                        style={{ transition: 'all 0.35s ease' }}
+                        filter={isActive ? 'url(#nodeGlowFilter)' : undefined}
+                      />
+
+                      {/* Number Text inside/near node */}
+                      <text
+                        x={pos.x}
+                        y={pos.y + (idx === 0 || idx === 6 ? -22 : -20)}
+                        textAnchor="middle"
+                        fill={isActive ? "#2B1C17" : "#7A6A60"}
+                        fontSize={isActive ? "13" : "11"}
+                        fontWeight={isActive ? "800" : "600"}
+                        fontFamily="var(--font-display)"
+                      >
+                        {step.num}
+                      </text>
+                    </g>
+                  );
+                })}
+
+                {/* Center Base Semi-Circle Info */}
+                <circle cx="250" cy="210" r="48" fill="#FAF8F5" stroke="#E2D7CC" strokeWidth="1.5" />
+                <text x="250" y="200" textAnchor="middle" fill="#B57D40" fontSize="9" fontWeight="700" letterSpacing="1.5" fontFamily="var(--font-display)">
+                  STEP
+                </text>
+                <text x="250" y="222" textAnchor="middle" fill="#2B1C17" fontSize="20" fontWeight="400" fontFamily="var(--font-display)">
+                  {METHODOLOGY_STEPS[activeMethodologyStep].num}
+                </text>
+              </svg>
+            </div>
+
+            {/* Tour Button & Step Indicator */}
+            <div className="arch-controls-footer">
+              <span className="arch-step-indicator-text">
+                PHASE 0{activeMethodologyStep + 1} OF 07
+              </span>
+
+              <button 
+                className={`arch-tour-btn ${isPieAutoPlaying ? 'active-tour' : ''}`}
+                onClick={() => setIsPieAutoPlaying(!isPieAutoPlaying)}
+              >
+                <span className="arch-tour-dot"></span>
+                {isPieAutoPlaying ? 'PAUSE ARCH TOUR' : 'AUTO-PLAY TOUR'}
+              </button>
             </div>
           </div>
 
-          {/* STEP 02 */}
-          <div className="methodology-card image-card">
-            <div className="method-card-bg-img" style={{ backgroundImage: `url('/hero_luxury_2.jpg')` }}></div>
-            <div className="method-card-overlay"></div>
-            <div className="method-card-content">
-              <div className="method-card-top-row">
-                <span className="method-step-num">02</span>
-                <span className="method-step-label">PHASE 02</span>
+          {/* Right Column: Ultra-Luxury Glassmorphism Showcase Card */}
+          <div className="arch-showcase-stage">
+            <div 
+              className="arch-glass-showcase-card"
+              onMouseMove={handleMethodologyMouseMove}
+              onMouseLeave={handleMethodologyMouseLeave}
+              style={{
+                transform: `perspective(1200px) rotateX(${methodology3DTilt.x}deg) rotateY(${methodology3DTilt.y}deg)`
+              }}
+            >
+              {/* Glass Mirror Card Content */}
+              <div className="arch-card-top">
+                <span className="arch-phase-tag-gold">
+                  <span className="arch-tag-dot"></span>
+                  {METHODOLOGY_STEPS[activeMethodologyStep].phase}
+                </span>
+                <span className="arch-step-count-badge">
+                  0{activeMethodologyStep + 1} / 07
+                </span>
               </div>
-              <div className="method-card-body">
-                <h3 className="method-card-title">Design</h3>
-                <p className="method-card-text">Crafting spatial layouts, lighting schemes, and photorealistic 3D architectural renders.</p>
-              </div>
-            </div>
-          </div>
 
-          {/* STEP 03 */}
-          <div className="methodology-card image-card">
-            <div className="method-card-bg-img" style={{ backgroundImage: `url('/hero_luxury_3.jpg')` }}></div>
-            <div className="method-card-overlay"></div>
-            <div className="method-card-content">
-              <div className="method-card-top-row">
-                <span className="method-step-num">03</span>
-                <span className="method-step-label">PHASE 03</span>
-              </div>
-              <div className="method-card-body">
-                <h3 className="method-card-title">Materialization</h3>
-                <p className="method-card-text">Hand-selecting premium marbles, bespoke joinery, artisan fabrics, and designer fixtures.</p>
-              </div>
-            </div>
-          </div>
+              {/* Main Content & Image Grid */}
+              <div className="arch-card-main-grid">
+                <div className="arch-card-text-block">
+                  <h3 className="arch-card-title">
+                    {METHODOLOGY_STEPS[activeMethodologyStep].title}
+                  </h3>
+                  <p className="arch-card-subtitle">
+                    {METHODOLOGY_STEPS[activeMethodologyStep].subtitle}
+                  </p>
+                  <p className="arch-card-desc">
+                    {METHODOLOGY_STEPS[activeMethodologyStep].desc}
+                  </p>
 
-          {/* STEP 04 */}
-          <div className="methodology-card image-card">
-            <div className="method-card-bg-img" style={{ backgroundImage: `url('/hero_custom_1.jpg')` }}></div>
-            <div className="method-card-overlay"></div>
-            <div className="method-card-content">
-              <div className="method-card-top-row">
-                <span className="method-step-num">04</span>
-                <span className="method-step-label">PHASE 04</span>
+                  <div className="arch-highlights-flex">
+                    {METHODOLOGY_STEPS[activeMethodologyStep].highlights.map((item, i) => (
+                      <span key={i} className="arch-pill-item">
+                        <span className="arch-check-mark">✓</span> {item}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="arch-card-img-window">
+                  <img 
+                    src={METHODOLOGY_STEPS[activeMethodologyStep].img} 
+                    alt={METHODOLOGY_STEPS[activeMethodologyStep].title} 
+                    className="arch-window-img"
+                  />
+                  <div className="arch-window-glass-shine"></div>
+                </div>
               </div>
-              <div className="method-card-body">
-                <h3 className="method-card-title">Deliver</h3>
-                <p className="method-card-text">Flawless on-site supervision, turnkey construction management, and white-glove handover.</p>
+
+              {/* Footer Controls */}
+              <div className="arch-card-footer">
+                <button 
+                  className="arch-nav-prev-next"
+                  onClick={() => setActiveMethodologyStep((prev) => (prev > 0 ? prev - 1 : 6))}
+                >
+                  <ChevronLeft size={16} /> PREVIOUS PHASE
+                </button>
+
+                <div className="arch-dots-tracker">
+                  {METHODOLOGY_STEPS.map((_, dotIdx) => (
+                    <span 
+                      key={dotIdx}
+                      className={`arch-dot ${activeMethodologyStep === dotIdx ? 'active' : ''}`}
+                      onClick={() => setActiveMethodologyStep(dotIdx)}
+                    />
+                  ))}
+                </div>
+
+                <button 
+                  className="arch-nav-prev-next"
+                  onClick={() => setActiveMethodologyStep((prev) => (prev < 6 ? prev + 1 : 0))}
+                >
+                  NEXT PHASE <ChevronRight size={16} />
+                </button>
               </div>
             </div>
           </div>
+        </div>
+
+        {/* Bottom Horizontal Quick Select Pills */}
+        <div className="arch-quick-pills-row">
+          {METHODOLOGY_STEPS.map((step, idx) => (
+            <button
+              key={step.num}
+              className={`arch-quick-pill ${activeMethodologyStep === idx ? 'active-pill' : ''}`}
+              onClick={() => setActiveMethodologyStep(idx)}
+            >
+              <span className="pill-step-num">{step.num}</span>
+              <span className="pill-step-title">{step.title}</span>
+            </button>
+          ))}
         </div>
       </section>
 
@@ -922,13 +1207,13 @@ export default function App() {
 
             {!formSubmitted ? (
               <>
-                <p className="section-tag">Consultation Request</p>
-                <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '1.8rem', color: 'var(--color-espresso)', marginBottom: '1rem', fontWeight: 400 }}>
+                <span className="modal-tag-gold">CONSULTATION REQUEST</span>
+                <h2 className="modal-title-main">
                   Get Your Design
                 </h2>
                 <form onSubmit={handleFormSubmit}>
                   <div className="form-group">
-                    <label className="form-label">Full Name</label>
+                    <label className="form-label">FULL NAME</label>
                     <input
                       type="text"
                       className="form-input"
@@ -940,7 +1225,7 @@ export default function App() {
                   </div>
 
                   <div className="form-group">
-                    <label className="form-label">Phone Number</label>
+                    <label className="form-label">PHONE NUMBER</label>
                     <input
                       type="tel"
                       className="form-input"
@@ -952,21 +1237,53 @@ export default function App() {
                   </div>
 
                   <div className="form-group">
-                    <label className="form-label">Project Scope</label>
+                    <label className="form-label">PROJECT TYPE</label>
                     <select
                       className="form-select"
                       value={formData.spaceType}
                       onChange={e => setFormData({ ...formData, spaceType: e.target.value })}
                     >
-                      <option value="Residential">Residential Interior</option>
-                      <option value="Commercial">Commercial Interior</option>
-                      <option value="Layouts">2D/3D Layouts</option>
-                      <option value="Renovation">Renovation & Remodeling</option>
+                      <option value="Residential Interior">Residential Interior</option>
+                      <option value="Commercial Interior">Commercial Interior</option>
+                      <option value="2D/3D Layouts">2D/3D Layouts</option>
+                      <option value="Renovation & Remodeling">Renovation & Remodeling</option>
                     </select>
                   </div>
 
+                  <div className="form-row-2col">
+                    <div className="form-group">
+                      <label className="form-label">AREA</label>
+                      <select
+                        className="form-select"
+                        value={formData.area}
+                        onChange={e => setFormData({ ...formData, area: e.target.value })}
+                      >
+                        <option value="500 - 1000 sq ft">500 - 1000 sq ft</option>
+                        <option value="1000 - 2000 sq ft">1000 - 2000 sq ft</option>
+                        <option value="2000 - 3000 sq ft">2000 - 3000 sq ft</option>
+                        <option value="3000 - 4000 sq ft">3000 - 4000 sq ft</option>
+                        <option value="4000 & Above sq ft">4000 & Above sq ft</option>
+                      </select>
+                    </div>
+
+                    <div className="form-group">
+                      <label className="form-label">BUDGET</label>
+                      <select
+                        className="form-select"
+                        value={formData.budget}
+                        onChange={e => setFormData({ ...formData, budget: e.target.value })}
+                      >
+                        <option value="15 - 30 Lakh">15 - 30 Lakh</option>
+                        <option value="30 - 50 Lakh">30 - 50 Lakh</option>
+                        <option value="50 Lakh - 1 Cr">50 Lakh - 1 Cr</option>
+                        <option value="1 - 2 Cr">1 - 2 Cr</option>
+                        <option value="2 Cr & Above">2 Cr & Above</option>
+                      </select>
+                    </div>
+                  </div>
+
                   <button type="submit" className="btn-submit-full">
-                    Submit Request
+                    SUBMIT REQUEST
                   </button>
                 </form>
               </>
