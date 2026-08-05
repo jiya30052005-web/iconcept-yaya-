@@ -126,7 +126,7 @@ export default function ContactUs({ onNavigate }) {
                 <span className="gold-diamond">◆</span>
                 <span>FLAGSHIP STUDIO</span>
               </div>
-              <h2 className="pro-card-title">Nagpur Studio HQ</h2>
+              <h2 className="pro-card-title">Nagpur Studio</h2>
               <p className="pro-card-sub">Private consultations by appointment.</p>
             </div>
 

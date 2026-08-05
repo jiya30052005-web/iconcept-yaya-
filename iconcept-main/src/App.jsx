@@ -606,7 +606,7 @@ export default function App() {
         <div className="coverflow-section-header">
           <div className="section-pill-tag-badge">
             <span className="gold-dot"></span>
-            <span>SELECTED PROJECTS</span>
+            <span>COMPLETED PROJECTS</span>
           </div>
           <h2 className="section-title coverflow-main-title">
             Most Loved <span className="highlight-gold-text">Architectural Creations</span>
