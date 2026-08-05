@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import footerBanner from './assets/footer_banner_new.jpg';
+import FooterBrandSignature from './FooterBrandSignature';
 import aboutHeroPhoto from './assets/about_hero_user_photo.png';
 import barLoungeHero from './assets/bar_lounge_hero.jpg';
 import sameerAgrawalImg from './assets/sameer_agrawal.jpg';
@@ -801,6 +802,11 @@ export default function AboutUs({ onNavigate, onOpenModal }) {
                     <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
                   </svg>
                 </a>
+                <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" className="footer-social-icon-circle" title="Facebook">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+                  </svg>
+                </a>
                 <a href="https://pinterest.com" target="_blank" rel="noopener noreferrer" className="footer-social-icon-circle" title="Pinterest">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
                     <path d="M12 0C5.37 0 0 5.37 0 12c0 5.08 3.16 9.42 7.63 11.17-.11-.95-.2-2.41.04-3.45.22-.94 1.42-6.02 1.42-6.02s-.36-.72-.36-1.78c0-1.67.97-2.92 2.17-2.92 1.02 0 1.52.77 1.52 1.69 0 1.03-.66 2.57-1 3.99-.28 1.19.6 2.16 1.77 2.16 2.13 0 3.77-2.25 3.77-5.49 0-2.87-2.06-4.88-5.01-4.88-3.41 0-5.42 2.56-5.42 5.2 0 1.03.4 2.13.9 2.74.1.12.11.23.08.35-.09.38-.3.1.22-.34 1.39-.06.23-.2.31-.44.22-1.66-.77-2.7-3.21-2.7-5.17 0-4.2 3.06-8.07 8.81-8.07 4.63 0 8.23 3.3 8.23 7.71 0 4.6-2.9 8.3-6.93 8.3-1.35 0-2.62-.7-3.06-1.54l-.83 3.17c-.3 1.16-1.12 2.61-1.67 3.49C9.7 23.82 10.83 24 12 24c6.63 0 12-5.37 12-12S18.63 0 12 0z"/>
@@ -826,6 +832,9 @@ export default function AboutUs({ onNavigate, onOpenModal }) {
 
           </div>
         </div>
+
+        {/* ── FOUNDER BRAND SIGNATURE (GSAP + SCROLLTRIGGER REVEAL) ── */}
+        <FooterBrandSignature />
 
         <div className="footer-rule">
           <div className="footer-rule-line"></div>
