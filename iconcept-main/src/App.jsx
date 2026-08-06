@@ -334,6 +334,15 @@ export default function App() {
     setActiveProjectIndex(0);
   }, [activeFilter]);
 
+  // Unconditional automatic sliding for COMPLETED PROJECTS (Coverflow Carousel)
+  useEffect(() => {
+    if (!filteredPortfolio || filteredPortfolio.length === 0) return;
+    const interval = setInterval(() => {
+      setActiveProjectIndex((prev) => (prev + 1) % filteredPortfolio.length);
+    }, 2500);
+    return () => clearInterval(interval);
+  }, [filteredPortfolio]);
+
   const handlePrevProject = () => {
     setActiveProjectIndex((prev) => (prev === 0 ? filteredPortfolio.length - 1 : prev - 1));
   };
@@ -646,237 +655,47 @@ export default function App() {
         </div>
       </section>
 
-      {/* ══ iCONCEPT METHODOLOGY: 180° LUXURY SEMI-CIRCLE ARCH PROCESS ══ */}
-      <section className="work-section blended-work-section methodology-theme-section">
-        <div className="section-header-flex">
+      {/* ══ AUTO-SCROLLING 7-PHASE CARD RAIL (STAGGERED ASYMMETRIC ROW) ══ */}
+      <section className="phase-rail-section">
+        <div className="phase-rail-header-container">
           <div>
             <div className="section-pill-tag-badge">
               <span className="gold-dot"></span>
               <span>iCONCEPT METHODOLOGY</span>
             </div>
-            <h2 className="section-title">
-              Crafting Spaces That Inspire. <span className="highlight-gold-text">Our 7-Step Arch Process</span>
+            <h2 className="section-title" style={{ margin: 0 }}>
+              Crafting Spaces That Inspire. Our 7-Step Arch Process
             </h2>
           </div>
-          <p className="methodology-header-desc">
-            Explore our 7-step high-tech architectural methodology. Click any node on the 180° Arch or step pill below to inspect the phase.
-          </p>
         </div>
 
-        {/* 180° Semi-Circle Arch Dial + Luxury Showcase Stage Grid */}
-        <div className="arch-methodology-stage-grid">
-          {/* Left Column: 180° Semi-Circle Dial Visualizer */}
-          <div className="arch-dial-3d-stage">
-            <div className="arch-ambient-glow"></div>
-            
-            <div className="arch-dial-viewport">
-              <svg viewBox="0 0 500 270" className="arch-dial-svg">
-                <defs>
-                  <linearGradient id="archGoldGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                    <stop offset="0%" stopColor="#B57D40" />
-                    <stop offset="50%" stopColor="#D39858" />
-                    <stop offset="100%" stopColor="#FFFFFF" />
-                  </linearGradient>
-                  <filter id="nodeGlowFilter" x="-30%" y="-30%" width="160%" height="160%">
-                    <feGaussianBlur stdDeviation="5" result="blur" />
-                    <feComposite in="SourceGraphic" in2="blur" operator="over" />
-                  </filter>
-                </defs>
+        {/* Full-bleed hard edge clipped viewport */}
+        <div className="phase-rail-viewport">
+          {/* Seamless duplicated 14-card track for smooth infinite auto-scrolling */}
+          <div className="phase-rail-track">
+            {[...METHODOLOGY_STEPS, ...METHODOLOGY_STEPS].map((step, idx) => {
+              const patternIndex = (idx % 7) + 1;
+              return (
+                <div
+                  key={idx}
+                  className={`phase-rail-card rail-stagger-pattern-${patternIndex}`}
+                >
+                  <img src={step.img} alt={step.title} className="rail-card-photo" />
+                  <div className="rail-card-gradient-overlay"></div>
 
-                {/* Outer Decorative Track */}
-                <path d="M 70 210 A 180 180 0 0 1 430 210" fill="none" stroke="rgba(211,152,88,0.2)" strokeWidth="1.5" strokeDasharray="6 6" />
-                
-                {/* Base 180° Semi-Circle Arch Track */}
-                <path d="M 85 210 A 165 165 0 0 1 415 210" fill="none" stroke="#E2D7CC" strokeWidth="4" strokeLinecap="round" />
-                
-                {/* Active Progress Laser Arc along the 180° Semi-Circle */}
-                <path 
-                  d="M 85 210 A 165 165 0 0 1 415 210" 
-                  fill="none" 
-                  stroke="url(#archGoldGrad)" 
-                  strokeWidth="5" 
-                  strokeLinecap="round" 
-                  strokeDasharray="518.36"
-                  strokeDashoffset={518.36 - (activeMethodologyStep / 6) * 518.36}
-                  style={{ transition: 'stroke-dashoffset 0.6s cubic-bezier(0.16, 1, 0.3, 1)' }}
-                  filter="url(#nodeGlowFilter)"
-                />
+                  <div className="rail-card-top-row">
+                    <span className="rail-card-faint-num">{step.num}</span>
+                    <span className="rail-card-pill-badge">{step.phase}</span>
+                  </div>
 
-                {/* 7 Interactive Nodes positioned along the 180° Arch */}
-                {METHODOLOGY_STEPS.map((step, idx) => {
-                  const isActive = activeMethodologyStep === idx;
-                  const pos = getSemiCircleNodePos(idx, 7, 165, 250, 210);
-
-                  return (
-                    <g 
-                      key={step.num}
-                      className={`arch-node-item ${isActive ? 'active-arch-node' : ''}`}
-                      onClick={() => setActiveMethodologyStep(idx)}
-                      style={{ cursor: 'pointer' }}
-                    >
-                      {/* Active Outer Pulsing Ring */}
-                      {isActive && (
-                        <circle 
-                          cx={pos.x} 
-                          cy={pos.y} 
-                          r="22" 
-                          fill="rgba(211, 152, 88, 0.25)" 
-                          stroke="var(--primary-gold, #D39858)" 
-                          strokeWidth="1.5" 
-                          className="arch-node-pulse-ring" 
-                        />
-                      )}
-                      
-                      {/* Node Circle Orb */}
-                      <circle 
-                        cx={pos.x} 
-                        cy={pos.y} 
-                        r={isActive ? "15" : "11"} 
-                        fill={isActive ? "#B57D40" : "#FFFFFF"} 
-                        stroke={isActive ? "#FFFFFF" : "#C4B6A6"} 
-                        strokeWidth={isActive ? "3" : "2"} 
-                        style={{ transition: 'all 0.35s ease' }}
-                        filter={isActive ? 'url(#nodeGlowFilter)' : undefined}
-                      />
-
-                      {/* Number Text inside/near node */}
-                      <text
-                        x={pos.x}
-                        y={pos.y + (idx === 0 || idx === 6 ? -22 : -20)}
-                        textAnchor="middle"
-                        fill={isActive ? "#2B1C17" : "#7A6A60"}
-                        fontSize={isActive ? "13" : "11"}
-                        fontWeight={isActive ? "800" : "600"}
-                        fontFamily="var(--font-display)"
-                      >
-                        {step.num}
-                      </text>
-                    </g>
-                  );
-                })}
-
-                {/* Center Base Semi-Circle Info */}
-                <circle cx="250" cy="210" r="48" fill="#FAF8F5" stroke="#E2D7CC" strokeWidth="1.5" />
-                <text x="250" y="200" textAnchor="middle" fill="#B57D40" fontSize="9" fontWeight="700" letterSpacing="1.5" fontFamily="var(--font-display)">
-                  STEP
-                </text>
-                <text x="250" y="222" textAnchor="middle" fill="#2B1C17" fontSize="20" fontWeight="400" fontFamily="var(--font-display)">
-                  {METHODOLOGY_STEPS[activeMethodologyStep].num}
-                </text>
-              </svg>
-            </div>
-
-            {/* Tour Button & Step Indicator */}
-            <div className="arch-controls-footer">
-              <span className="arch-step-indicator-text">
-                PHASE 0{activeMethodologyStep + 1} OF 07
-              </span>
-
-              <button 
-                className={`arch-tour-btn ${isPieAutoPlaying ? 'active-tour' : ''}`}
-                onClick={() => setIsPieAutoPlaying(!isPieAutoPlaying)}
-              >
-                <span className="arch-tour-dot"></span>
-                {isPieAutoPlaying ? 'PAUSE ARCH TOUR' : 'AUTO-PLAY TOUR'}
-              </button>
-            </div>
-          </div>
-
-          {/* Right Column: Ultra-Luxury Glassmorphism Showcase Card */}
-          <div className="arch-showcase-stage">
-            <div 
-              className="arch-glass-showcase-card"
-              onMouseMove={handleMethodologyMouseMove}
-              onMouseLeave={handleMethodologyMouseLeave}
-              style={{
-                transform: `perspective(1200px) rotateX(${methodology3DTilt.x}deg) rotateY(${methodology3DTilt.y}deg)`
-              }}
-            >
-              {/* Glass Mirror Card Content */}
-              <div className="arch-card-top">
-                <span className="arch-phase-tag-gold">
-                  <span className="arch-tag-dot"></span>
-                  {METHODOLOGY_STEPS[activeMethodologyStep].phase}
-                </span>
-                <span className="arch-step-count-badge">
-                  0{activeMethodologyStep + 1} / 07
-                </span>
-              </div>
-
-              {/* Main Content & Image Grid */}
-              <div className="arch-card-main-grid">
-                <div className="arch-card-text-block">
-                  <h3 className="arch-card-title">
-                    {METHODOLOGY_STEPS[activeMethodologyStep].title}
-                  </h3>
-                  <p className="arch-card-subtitle">
-                    {METHODOLOGY_STEPS[activeMethodologyStep].subtitle}
-                  </p>
-                  <p className="arch-card-desc">
-                    {METHODOLOGY_STEPS[activeMethodologyStep].desc}
-                  </p>
-
-                  <div className="arch-highlights-flex">
-                    {METHODOLOGY_STEPS[activeMethodologyStep].highlights.map((item, i) => (
-                      <span key={i} className="arch-pill-item">
-                        <span className="arch-check-mark">✓</span> {item}
-                      </span>
-                    ))}
+                  <div className="rail-card-bottom-content">
+                    <h3 className="rail-card-title">{step.title}</h3>
+                    <span className="rail-card-caption">{step.subtitle}</span>
                   </div>
                 </div>
-
-                <div className="arch-card-img-window">
-                  <img 
-                    src={METHODOLOGY_STEPS[activeMethodologyStep].img} 
-                    alt={METHODOLOGY_STEPS[activeMethodologyStep].title} 
-                    className="arch-window-img"
-                  />
-                  <div className="arch-window-glass-shine"></div>
-                </div>
-              </div>
-
-              {/* Footer Controls */}
-              <div className="arch-card-footer">
-                <button 
-                  className="arch-nav-prev-next"
-                  onClick={() => setActiveMethodologyStep((prev) => (prev > 0 ? prev - 1 : 6))}
-                >
-                  <ChevronLeft size={16} /> PREVIOUS PHASE
-                </button>
-
-                <div className="arch-dots-tracker">
-                  {METHODOLOGY_STEPS.map((_, dotIdx) => (
-                    <span 
-                      key={dotIdx}
-                      className={`arch-dot ${activeMethodologyStep === dotIdx ? 'active' : ''}`}
-                      onClick={() => setActiveMethodologyStep(dotIdx)}
-                    />
-                  ))}
-                </div>
-
-                <button 
-                  className="arch-nav-prev-next"
-                  onClick={() => setActiveMethodologyStep((prev) => (prev < 6 ? prev + 1 : 0))}
-                >
-                  NEXT PHASE <ChevronRight size={16} />
-                </button>
-              </div>
-            </div>
+              );
+            })}
           </div>
-        </div>
-
-        {/* Bottom Horizontal Quick Select Pills */}
-        <div className="arch-quick-pills-row">
-          {METHODOLOGY_STEPS.map((step, idx) => (
-            <button
-              key={step.num}
-              className={`arch-quick-pill ${activeMethodologyStep === idx ? 'active-pill' : ''}`}
-              onClick={() => setActiveMethodologyStep(idx)}
-            >
-              <span className="pill-step-num">{step.num}</span>
-              <span className="pill-step-title">{step.title}</span>
-            </button>
-          ))}
         </div>
       </section>
 

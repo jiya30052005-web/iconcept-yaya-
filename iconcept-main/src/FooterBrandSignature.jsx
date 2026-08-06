@@ -20,17 +20,22 @@ export const FooterBrandSignature = () => {
         opacity: 0
       });
 
-      let hasAnimated = false;
       const animateIn = () => {
-        if (hasAnimated) return;
-        hasAnimated = true;
-
         gsap.to(letters, {
           yPercent: 0,
           opacity: 1,
-          duration: 1.2,
-          stagger: 0.035,
+          duration: 1.1,
+          stagger: 0.03,
           ease: 'power3.out',
+          overwrite: 'auto'
+        });
+      };
+
+      const animateOut = () => {
+        gsap.to(letters, {
+          yPercent: 130,
+          opacity: 0,
+          duration: 0.4,
           overwrite: 'auto'
         });
       };
@@ -39,19 +44,14 @@ export const FooterBrandSignature = () => {
         (entries) => {
           if (entries[0].isIntersecting) {
             animateIn();
-            observer.disconnect();
+          } else {
+            animateOut();
           }
         },
-        { threshold: 0.1 }
+        { threshold: 0.15 }
       );
 
       observer.observe(container);
-
-      // Trigger if already visible on mount
-      const rect = container.getBoundingClientRect();
-      if (rect.top < window.innerHeight && rect.bottom > 0) {
-        animateIn();
-      }
 
       return () => observer.disconnect();
     }, containerRef);
