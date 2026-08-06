@@ -3,7 +3,7 @@ import footerBanner from './assets/footer_banner_new.jpg';
 import AboutUs from './AboutUs';
 import ContactUs from './ContactUs';
 import ServicesPage from './ServicesPage';
-import FooterBrandSignature from './FooterBrandSignature';
+import Footer from './Footer';
 import {
   ChevronRight,
   ChevronLeft,
@@ -20,8 +20,8 @@ import {
   Palette,
   Building2,
   Home,
-  Layers,
-  Trees,
+  UtensilsCrossed,
+  Factory,
   Hammer,
   ArrowUpRight,
   Quote
@@ -55,62 +55,64 @@ const IMAGES = {
       id: 1,
       title: 'Ajmera Luxury Showroom',
       category: 'Commercial',
+      title: 'The Sky Villa Penthouse',
+      category: 'Residential',
       year: '2025',
-      img: 'https://iconceptinteriors.com/wp-content/uploads/2025/08/2-1.jpg',
+      img: 'https://iconceptinteriors.com/wp-content/uploads/2025/08/1.jpg',
       location: 'Nagpur'
     },
     {
       id: 2,
-      title: 'Italy Via Punjab Fine Dining',
-      category: 'Hospitality',
-      year: '2025',
-      img: 'https://iconceptinteriors.com/wp-content/uploads/2025/08/1-1.jpg',
-      location: 'Nagpur'
+      title: 'Opulent Heritage Mansion',
+      category: 'Residential',
+      year: '2024',
+      img: 'https://iconceptinteriors.com/wp-content/uploads/2025/08/2.jpg',
+      location: 'Civil Lines, Nagpur'
     },
     {
       id: 3,
-      title: 'Londe Fine Jewellery',
+      title: 'Corporate Headquarters 165',
       category: 'Commercial',
       year: '2025',
-      img: 'https://iconceptinteriors.com/wp-content/uploads/2025/08/3-1.jpg',
-      location: 'Nagpur'
+      img: 'https://iconceptinteriors.com/wp-content/uploads/2025/08/3.jpg',
+      location: 'Trimurti Nagar'
     },
     {
       id: 4,
-      title: 'Natural Luxury Salon & Spa',
+      title: 'The Velvet Lounge & Bar',
       category: 'Hospitality',
       year: '2024',
       img: 'https://iconceptinteriors.com/wp-content/uploads/2025/08/4.jpg',
-      location: 'Nagpur'
+      location: 'Dharampeth, Nagpur'
     },
     {
       id: 5,
-      title: 'Shabana Artisan Bakery',
-      category: 'Hospitality',
-      year: '2025',
-      img: 'https://iconceptinteriors.com/wp-content/uploads/2025/06/1.jpg',
-      location: 'Nagpur'
+      title: 'Boutique Residence Wardha',
+      category: 'Residential',
+      year: '2024',
+      img: 'https://iconceptinteriors.com/wp-content/uploads/2025/08/1-1.jpg',
+      location: 'Wardha Road'
     },
     {
       id: 6,
-      title: 'Sana Sheikh Villa',
-      category: 'Residential',
+      title: 'Apex Industrial Hub',
+      category: 'Industrial',
       year: '2025',
-      img: 'https://iconceptinteriors.com/wp-content/uploads/2025/06/2.jpg',
-      location: 'Nagpur'
+      img: 'https://iconceptinteriors.com/wp-content/uploads/2025/08/2-1.jpg',
+      location: 'MIDC, Nagpur'
     },
     {
       id: 7,
-      title: 'Ved Satpute Penthouse Suite',
+      title: 'Serene Villa Garden Court',
       category: 'Residential',
       year: '2024',
-      img: 'https://iconceptinteriors.com/wp-content/uploads/2025/06/3.jpg',
-      location: 'Nagpur'
+      img: 'https://iconceptinteriors.com/wp-content/uploads/2025/08/3-1.jpg',
+      location: 'Ramdaspeth'
     },
     {
       id: 8,
       title: 'Dronacharya Corporate HQ',
-      category: 'Office',
+      category: 'Commercial',
       year: '2025',
       img: 'https://iconceptinteriors.com/wp-content/uploads/2025/08/3.jpg',
       location: 'Nagpur'
@@ -120,16 +122,8 @@ const IMAGES = {
 
 const SERVICES_DATA = [
   {
-    icon: Palette,
-    num: '01',
-    title: 'Interior Design Consultation',
-    desc: 'Personalized expert consultation to conceptualize your vision, moodboards, color palettes, and material selections tailored to your space.',
-    img: 'https://iconceptinteriors.com/wp-content/uploads/2025/08/1.jpg',
-    tag: 'Concept & Styling'
-  },
-  {
     icon: Building2,
-    num: '02',
+    num: '01',
     title: 'Commercial Interior Design',
     desc: 'From corporate offices to boutique retail spaces and fine dining restaurants, we craft inspiring commercial environments that elevate your brand.',
     img: '/hero_user_1.jpg',
@@ -137,31 +131,31 @@ const SERVICES_DATA = [
   },
   {
     icon: Home,
-    num: '03',
+    num: '02',
     title: 'Residential Interior Design',
     desc: 'Bespoke home interiors for apartments, villas, and luxury residences crafted for warmth, comfort, elegance, and modern functional living.',
     img: '/hero_user_2.jpg',
     tag: 'Luxury Living'
   },
   {
-    icon: Layers,
-    num: '04',
-    title: 'Interior 2D/3D Layouts',
-    desc: 'Detailed architectural 2D floor plans and photorealistic 3D virtual renderings to walk through your space before construction starts.',
-    img: 'https://iconceptinteriors.com/wp-content/uploads/2025/08/3-1.jpg',
-    tag: 'Photorealistic Visuals'
+    icon: UtensilsCrossed,
+    num: '03',
+    title: 'Hospitality Interior Design',
+    desc: 'Boutique hotels, luxury resorts, fine dining restaurants, and lounges designed to create unforgettable guest experiences and distinct brand elegance.',
+    img: 'https://iconceptinteriors.com/wp-content/uploads/2025/08/1.jpg',
+    tag: 'Hotels & Dining'
   },
   {
-    icon: Trees,
-    num: '05',
-    title: 'Outdoor & Landscape Design',
-    desc: 'Functional outdoor living areas, green terraces, balconies, and garden landscapes that blend nature seamlessly with interior architecture.',
-    img: '/hero_user_3.jpg',
-    tag: 'Verdant Architecture'
+    icon: Factory,
+    num: '04',
+    title: 'Industrial Area Interior Design',
+    desc: 'High-performance industrial facilities, tech parks, manufacturing hubs, and logistics spaces engineered for maximum workflow, safety, and modern appeal.',
+    img: 'https://iconceptinteriors.com/wp-content/uploads/2025/08/3-1.jpg',
+    tag: 'Factories & Industrial Hubs'
   },
   {
     icon: Hammer,
-    num: '06',
+    num: '05',
     title: 'Renovation and Remodeling',
     desc: 'Complete space transformations, structural redesigns, and luxury remodeling to give existing properties a brand-new elevated identity.',
     img: 'https://iconceptinteriors.com/wp-content/uploads/2025/08/3.jpg',
@@ -932,155 +926,11 @@ export default function App() {
 
 
 
-      {/* ══ PRE-FOOTER BANNER WITH GRADIENT MASK & CENTERED LOGO OVERLAY ══ */}
-      <div className="footer-banner-section" onClick={() => setIsModalOpen(true)}>
-        <img
-          src={footerBanner}
-          alt="iConcept Interiors"
-          className="footer-banner-img"
-        />
-        <div className="footer-banner-mask"></div>
-        <div className="footer-banner-center-content">
-          <img src={IMAGES.logo} alt="iConcept Interiors Logo" className="footer-banner-logo" />
-        </div>
-      </div>
-
-      {/* ══ MAIN FOOTER ══ */}
-      <footer id="contacts" className="site-footer">
-
-        <div className="site-footer__inner">
-
-          {/* ── BRAND COLUMN ── */}
-          <div className="footer-brand-col">
-            <p className="footer-brand-tagline">
-              We transform your vision into beautifully crafted spaces — Interior design that inspires, functions beautifully, and reflects your personality.
-            </p>
-
-            {/* Clean Minimal Contact List (No Bulky Cards) */}
-            <div className="footer-contact-clean-list">
-              <a href="tel:+919021703030" className="footer-contact-clean-item">
-                <Phone size={14} className="footer-contact-clean-icon" />
-                <span>+91 90217 03030</span>
-              </a>
-              <a href="mailto:sa@iconceptinteriors.com" className="footer-contact-clean-item">
-                <Mail size={14} className="footer-contact-clean-icon" />
-                <span>sa@iconceptinteriors.com</span>
-              </a>
-              <div className="footer-contact-clean-item">
-                <MapPin size={14} className="footer-contact-clean-icon" />
-                <span>165, Dronacharya Nagar, Trimurti Nagar, Nagpur – 440022</span>
-              </div>
-            </div>
-          </div>
-
-          {/* ── NAV COLUMNS ── */}
-          <div className="footer-nav-section">
-
-            <div className="footer-nav-col">
-              <h5 className="footer-col-heading">The Studio</h5>
-              <ul className="footer-nav-list">
-                <li><a href="#about" onClick={(e) => { e.preventDefault(); handleNavigate('about'); }}><span className="fn-arrow">→</span> About Us</a></li>
-                <li><a href="#portfolio" onClick={(e) => { e.preventDefault(); handleNavigate('home', 'portfolio'); }}><span className="fn-arrow">→</span> Our Projects</a></li>
-                <li><a href="#services" onClick={(e) => { e.preventDefault(); handleNavigate('home', 'services'); }}><span className="fn-arrow">→</span> Services</a></li>
-                <li><a href="#services" onClick={(e) => { e.preventDefault(); handleNavigate('home', 'services'); }}><span className="fn-arrow">→</span> Our Process</a></li>
-                <li><a href="#services" onClick={(e) => { e.preventDefault(); handleNavigate('home', 'services'); }}><span className="fn-arrow">→</span> FAQ</a></li>
-              </ul>
-            </div>
-
-            <div className="footer-nav-col">
-              <h5 className="footer-col-heading">Client Services</h5>
-              <ul className="footer-nav-list">
-                <li><a href="#contacts" onClick={(e) => { e.preventDefault(); handleNavigate('contacts'); }}><span className="fn-arrow">→</span> Design Consult</a></li>
-                <li><a href="#contacts" onClick={(e) => { e.preventDefault(); handleNavigate('contacts'); }}><span className="fn-arrow">→</span> Contact Us</a></li>
-                <li><a href="#contacts" onClick={(e) => { e.preventDefault(); handleNavigate('contacts'); }}><span className="fn-arrow">→</span> Get a Quote</a></li>
-                <li><a href="#home" onClick={(e) => { e.preventDefault(); handleNavigate('home'); }}><span className="fn-arrow">→</span> Privacy Policy</a></li>
-                <li><a href="#home" onClick={(e) => { e.preventDefault(); handleNavigate('home'); }}><span className="fn-arrow">→</span> Terms &amp; Conditions</a></li>
-              </ul>
-            </div>
-
-            <div className="footer-nav-col">
-              <h5 className="footer-col-heading">Follow Our Work</h5>
-              <div className="footer-social-icons-row">
-                <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" className="footer-social-icon-circle" title="Instagram">
-                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-                  </svg>
-                </a>
-                <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" className="footer-social-icon-circle" title="Facebook">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
-                  </svg>
-                </a>
-                <a href="https://pinterest.com" target="_blank" rel="noopener noreferrer" className="footer-social-icon-circle" title="Pinterest">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M12 0C5.37 0 0 5.37 0 12c0 5.08 3.16 9.42 7.63 11.17-.11-.95-.2-2.41.04-3.45.22-.94 1.42-6.02 1.42-6.02s-.36-.72-.36-1.78c0-1.67.97-2.92 2.17-2.92 1.02 0 1.52.77 1.52 1.69 0 1.03-.66 2.57-1 3.99-.28 1.19.6 2.16 1.77 2.16 2.13 0 3.77-2.25 3.77-5.49 0-2.87-2.06-4.88-5.01-4.88-3.41 0-5.42 2.56-5.42 5.2 0 1.03.4 2.13.9 2.74.1.12.11.23.08.35-.09.38-.3.1.22-.34 1.39-.06.23-.2.31-.44.22-1.66-.77-2.7-3.21-2.7-5.17 0-4.2 3.06-8.07 8.81-8.07 4.63 0 8.23 3.3 8.23 7.71 0 4.6-2.9 8.3-6.93 8.3-1.35 0-2.62-.7-3.06-1.54l-.83 3.17c-.3 1.16-1.12 2.61-1.67 3.49C9.7 23.82 10.83 24 12 24c6.63 0 12-5.37 12-12S18.63 0 12 0z" />
-                  </svg>
-                </a>
-                <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" className="footer-social-icon-circle" title="LinkedIn">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
-                  </svg>
-                </a>
-              </div>
-
-              <div className="footer-review-box">
-                <div className="footer-review-top">
-                  <div className="footer-review-stars">
-                    {[...Array(5)].map((_, i) => <Star key={i} size={13} fill="#D39858" color="#D39858" />)}
-                  </div>
-                  <span className="footer-review-score">4.9</span>
-                </div>
-                <p className="footer-review-count">43 Google Reviews</p>
-              </div>
-            </div>
-
-          </div>
-        </div>
-
-        {/* ── FOUNDER BRAND SIGNATURE (GSAP + SCROLLTRIGGER REVEAL) ── */}
-        <FooterBrandSignature />
-
-        {/* ── DIVIDER ── */}
-        <div className="footer-rule">
-          <div className="footer-rule-line"></div>
-          <div className="footer-rule-diamond">◆</div>
-          <div className="footer-rule-line"></div>
-        </div>
-
-        {/* ── BOTTOM BAR ── */}
-        <div className="footer-bottom">
-          <p className="footer-bottom-copy">
-            © {new Date().getFullYear()} iConcept Interiors — All Rights Reserved
-          </p>
-          <p className="footer-bottom-craft">
-            Crafted with precision · Nagpur, India
-          </p>
-        </div>
-
-      </footer>
-
-      {/* Floating Action Buttons (Right Side Stack) */}
-      <div className="floating-actions-stack-right">
-        <a
-          href="https://wa.me/919021703030"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="whatsapp-float-btn"
-          title="Chat on WhatsApp"
-        >
-          <MessageCircle size={24} />
-        </a>
-
-        <button
-          className="scroll-top-float-btn"
-          onClick={scrollToTop}
-          title="Scroll to Top"
-        >
-          <ArrowUp size={20} />
-        </button>
-      </div>
+      {/* ══ SITE FOOTER ══ */}
+      <Footer 
+        onNavigate={handleNavigate} 
+        onOpenModal={() => setIsModalOpen(true)} 
+      />
 
       {/* Inquiry Modal */}
       {isModalOpen && (

@@ -70,7 +70,7 @@ export const FooterBrandSignature = () => {
                 <span
                   key={index}
                   className="signature-space"
-                  style={{ display: 'inline-block', width: '0.28em' }}
+                  style={{ display: 'inline-block', width: '0.2em' }}
                 >
                   &nbsp;
                 </span>
