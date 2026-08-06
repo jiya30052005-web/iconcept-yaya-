@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import footerBanner from './assets/footer_banner_new.jpg';
-import FooterBrandSignature from './FooterBrandSignature';
+import Footer from './Footer';
 import { 
   ChevronRight, 
   X, 
@@ -15,8 +14,8 @@ import {
   Palette,
   Building2,
   Home,
-  Layers,
-  Trees,
+  UtensilsCrossed,
+  Factory,
   Hammer,
   Star
 } from 'lucide-react';
@@ -25,55 +24,8 @@ const LOGO_IMG = 'https://iconceptinteriors.com/wp-content/uploads/2025/06/iConc
 
 export const ALL_SERVICES_DATA = [
   {
-    id: 'consultation',
-    num: '01',
-    title: 'Interior Design Consultation',
-    icon: Palette,
-    headline: 'Personalized Expert Guidance & Conceptual Styling',
-    subtitle: 'Our interior design consultation services provide personalized expert guidance to conceptualize your vision, select material palettes, plan space layouts, and create tailored moodboards for your dream space.',
-    heroImg: 'https://iconceptinteriors.com/wp-content/uploads/2025/08/1.jpg',
-    benefits: [
-      {
-        num: '01',
-        title: 'Personalized Space',
-        desc: 'A tailored consultation reflecting your personality, style, and functional needs.'
-      },
-      {
-        num: '02',
-        title: 'Material & Palette Selection',
-        desc: 'Expert assistance in choosing marbles, veneers, fabrics, and color schemes.'
-      },
-      {
-        num: '03',
-        title: 'Enhanced Aesthetics',
-        desc: 'Thoughtfully curated design direction to elevate overall interior mood and elegance.'
-      },
-      {
-        num: '04',
-        title: 'Budget & Execution Planning',
-        desc: 'Strategic advice to maximize your budget and avoid costly construction mistakes.'
-      }
-    ],
-    showcaseImgs: [
-      'https://iconceptinteriors.com/wp-content/uploads/2025/08/1.jpg',
-      'https://iconceptinteriors.com/wp-content/uploads/2025/08/2-1.jpg'
-    ],
-    whyChooseUs: [
-      { title: 'Expertise', text: 'Our senior design consultants bring years of spatial planning experience.' },
-      { title: 'Personalized Service', text: 'We take the time to deeply understand your lifestyle and aesthetic vision.' },
-      { title: 'Attention to Detail', text: 'We meticulously plan and execute every project to ensure perfection.' }
-    ],
-    deliverablesTitle: 'Our Interior Design Consultation Services Include',
-    deliverables: [
-      { title: '1-on-1 Concept & Visioning Session', desc: 'In-depth discussion to map out your functional requirements and aesthetic preferences.' },
-      { title: 'Color & Material Palette Curation', desc: 'Expert selection of stones, woods, metal finishes, and textiles.' },
-      { title: 'Spatial Optimization Advice', desc: 'Layout recommendations to maximize spatial flow and natural light.' },
-      { title: 'Budget & Scope Strategy', desc: 'Clear roadmap for execution, timeline, and material procurement.' }
-    ]
-  },
-  {
     id: 'commercial',
-    num: '02',
+    num: '01',
     title: 'Commercial Interior Design',
     icon: Building2,
     headline: 'Designing Spaces That Drive Business Success',
@@ -120,7 +72,7 @@ export const ALL_SERVICES_DATA = [
   },
   {
     id: 'residential',
-    num: '03',
+    num: '02',
     title: 'Residential Interior Design',
     icon: Home,
     headline: 'Transforming Homes, Transforming Lives',
@@ -168,103 +120,102 @@ export const ALL_SERVICES_DATA = [
     ]
   },
   {
-    id: 'layouts',
+    id: 'hospitality',
+    num: '03',
+    title: 'Hospitality Interior Design',
+    icon: UtensilsCrossed,
+    headline: 'Crafting Immersive, Luxury Experiences for Hotels & Dining',
+    subtitle: 'From boutique hotels and luxury resorts to fine dining restaurants and lounges, we design memorable hospitality environments that enchant guests and elevate your brand.',
+    heroImg: 'https://iconceptinteriors.com/wp-content/uploads/2025/08/1.jpg',
+    benefits: [
+      {
+        num: '01',
+        title: 'Unforgettable Guest Experience',
+        desc: 'Atmospheric lighting and opulent decor designed to enthrall guests.'
+      },
+      {
+        num: '02',
+        title: 'Brand Differentiation',
+        desc: 'Distinctive spatial themes that set your venue apart from competitors.'
+      },
+      {
+        num: '03',
+        title: 'Operational Flow',
+        desc: 'Ergonomic layouts designed for smooth service and guest circulation.'
+      },
+      {
+        num: '04',
+        title: 'Durable Luxury Finishes',
+        desc: 'High-traffic premium materials engineered for longevity and style.'
+      }
+    ],
+    showcaseImgs: [
+      'https://iconceptinteriors.com/wp-content/uploads/2025/08/1.jpg',
+      'https://iconceptinteriors.com/wp-content/uploads/2025/08/4.jpg'
+    ],
+    whyChooseUs: [
+      { title: 'Hospitality Mastery', text: 'Specialized experience in hotel lobbies, luxury suites, and fine dining bars.' },
+      { title: 'Atmospheric Lighting', text: 'Mastery in mood lighting and acoustic spatial treatment.' },
+      { title: 'Turnkey Delivery', text: 'End-to-end execution from initial concept render to grand opening.' }
+    ],
+    deliverablesTitle: 'Our Hospitality Interior Design Services Include',
+    deliverables: [
+      { title: 'Boutique Hotel & Suite Design', desc: 'Creating lavish rooms and welcoming lobby environments.' },
+      { title: 'Fine Dining & Bar Interiors', desc: 'Designing atmospheric dining rooms, cocktail bars, and chef counters.' },
+      { title: 'Lounge & Resort Spatial Planning', desc: 'Crafting serene indoor-outdoor guest lounge sanctuaries.' },
+      { title: 'Custom Lighting & Joinery Specs', desc: 'Bespoke chandeliers, bar counters, and wall paneling.' }
+    ]
+  },
+  {
+    id: 'industrial',
     num: '04',
-    title: 'Interior 2D/3D Layouts',
-    icon: Layers,
-    headline: 'From Concept To Reality, In Stunning Detail',
-    subtitle: "Our interior 2D/3D design services empower you to visualize and experience your dream space before it's built. With expertise in crafting bespoke designs, we bring your vision to life with precision and creativity.",
-    additionalPara: 'Our team of experts combines technical skill with creative flair to craft bespoke designs that reflect your style and personality, ensuring your vision is brought to life with accuracy and precision.',
+    title: 'Industrial Area Interior Design',
+    icon: Factory,
+    headline: 'Efficient, Robust & Modern Industrial Spatial Solutions',
+    subtitle: 'Designing high-performance industrial spaces, tech parks, manufacturing hubs, and logistics facilities engineered for maximum productivity, safety, and modern aesthetic appeal.',
     heroImg: 'https://iconceptinteriors.com/wp-content/uploads/2025/08/3-1.jpg',
     benefits: [
       {
         num: '01',
-        title: 'Enhanced Visualization',
-        desc: 'Clearly see your design ideas and make informed decisions.'
+        title: 'Optimized Industrial Workflow',
+        desc: 'Strategic layout zoning that enhances operational efficiency and safety.'
       },
       {
         num: '02',
-        title: 'Improved Communication',
-        desc: 'Effectively convey your vision to architects, contractors, and stakeholders.'
+        title: 'High-Durability Materials',
+        desc: 'Heavy-duty flooring, industrial lighting, and resilient wall cladding.'
       },
       {
         num: '03',
-        title: 'Increased Accuracy',
-        desc: 'Minimize errors and ensure precise execution of your design.'
+        title: 'Modern Corporate Identity',
+        desc: 'Elevating manufacturing plants into modern, impressive industrial showcases.'
       },
       {
         num: '04',
-        title: 'Time and Cost Savings',
-        desc: 'Identify potential issues and make changes before construction begins.'
+        title: 'Regulatory & Safety Compliance',
+        desc: 'Adherence to industrial safety norms, ventilation, and ergonomic standards.'
       }
     ],
     showcaseImgs: [
       'https://iconceptinteriors.com/wp-content/uploads/2025/08/3-1.jpg',
-      'https://iconceptinteriors.com/wp-content/uploads/2025/08/1.jpg'
+      'https://iconceptinteriors.com/wp-content/uploads/2025/08/3.jpg'
     ],
     whyChooseUs: [
-      { title: 'Expertise', text: 'Our team has extensive experience in interior design and visualization.' },
-      { title: 'Creativity', text: 'We push boundaries to bring innovative and functional designs to life.' },
-      { title: 'Attention to Detail', text: 'We ensure every aspect of your design is meticulously crafted.' }
+      { title: 'Industrial Expertise', text: 'Deep knowledge of factory layouts, warehouse ergonomics, and structural loads.' },
+      { title: 'Robust Engineering', text: 'Combining industrial durability with modern architectural refinement.' },
+      { title: 'On-Time Execution', text: 'Streamlined project management to prevent operational downtime.' }
     ],
-    deliverablesTitle: 'Benefits Of Our 2D/3D Design Services',
+    deliverablesTitle: 'Our Industrial Area Design Services Include',
     deliverables: [
-      { title: 'Enhanced Visualization', desc: 'Clearly See Your Design Ideas And Make Informed Decisions.' },
-      { title: 'Improved Communication', desc: 'Effectively Convey Your Vision To Architects, Contractors, And Stakeholders.' },
-      { title: 'Increased Accuracy', desc: 'Minimize Errors And Ensure Precise Execution Of Your Design.' },
-      { title: 'Time And Cost Savings', desc: 'Identify Potential Issues And Make Changes Before Construction Begins.' }
-    ]
-  },
-  {
-    id: 'outdoor',
-    num: '05',
-    title: 'Outdoor & Landscape Design',
-    icon: Trees,
-    headline: 'Harmonizing Nature With Luxury Architecture',
-    subtitle: 'Functional outdoor living areas, green terraces, sky balconies, and garden landscapes that blend nature seamlessly with interior architecture.',
-    heroImg: 'https://iconceptinteriors.com/wp-content/uploads/2025/08/4.jpg',
-    benefits: [
-      {
-        num: '01',
-        title: 'Extended Living Space',
-        desc: 'Seamless connection between indoor luxury and outdoor relaxation.'
-      },
-      {
-        num: '02',
-        title: 'Biophilic Elegance',
-        desc: 'Lush greenery and natural elements that improve well-being.'
-      },
-      {
-        num: '03',
-        title: 'Weather-Resilient Design',
-        desc: 'Durable outdoor furniture, motorized pergolas, and landscape lighting.'
-      },
-      {
-        num: '04',
-        title: 'Increased Property Appeal',
-        desc: 'Verdant rooftop and balcony spaces that command premium value.'
-      }
-    ],
-    showcaseImgs: [
-      'https://iconceptinteriors.com/wp-content/uploads/2025/08/4.jpg',
-      'https://iconceptinteriors.com/wp-content/uploads/2025/06/3.jpg'
-    ],
-    whyChooseUs: [
-      { title: 'Landscape Expertise', text: 'Specialized knowledge in terrace loading, irrigation, and weather-proof materials.' },
-      { title: 'Seamless Integration', text: 'Blending outdoor aesthetics effortlessly with your overall home theme.' },
-      { title: 'Turnkey Execution', text: 'From planting & decking to outdoor mood lighting installation.' }
-    ],
-    deliverablesTitle: 'Our Outdoor & Landscape Services Include',
-    deliverables: [
-      { title: 'Terrace & Balcony Landscaping', desc: 'Transforming urban balconies into verdant sky sanctuaries.' },
-      { title: 'Custom Outdoor Lounges', desc: 'Weather-proof seating, fire pits, and motorized shade pergolas.' },
-      { title: 'Vertical Gardens & Planter Layouts', desc: 'Automated drip irrigation and low-maintenance lush greenery.' },
-      { title: 'Architectural Outdoor Lighting', desc: 'Ambient LED strip lighting and mood-enhancing garden fixtures.' }
+      { title: 'Factory Floor & Workshop Layouts', desc: 'Ergonomic machine and assembly line spatial zoning.' },
+      { title: 'Industrial Administrative Offices', desc: 'Modern control rooms and executive offices overlooking production.' },
+      { title: 'Logistics & Warehouse Architecture', desc: 'High-density storage planning and heavy-vehicle bay design.' },
+      { title: 'Safety & Utility Integration', desc: 'HVAC, fire safety, and industrial power distribution schematics.' }
     ]
   },
   {
     id: 'renovation',
-    num: '06',
+    num: '05',
     title: 'Renovation And Remodeling',
     icon: Hammer,
     headline: 'Complete Transformations, Elevated Living',
@@ -526,116 +477,8 @@ export default function ServicesPage({ onNavigate, onOpenModal, initialServiceIn
 
       </main>
 
-      {/* ══ PRE-FOOTER BANNER ══ */}
-      <div className="footer-banner-section" onClick={onOpenModal}>
-        <img src={footerBanner} alt="iConcept Interiors" className="footer-banner-img" />
-        <div className="footer-banner-mask"></div>
-        <div className="footer-banner-center-content">
-          <img src={LOGO_IMG} alt="iConcept Interiors Logo" className="footer-banner-logo" />
-        </div>
-      </div>
-
-      {/* ══ FOOTER ══ */}
-      <footer id="contacts" className="site-footer">
-        <div className="site-footer__inner">
-          <div className="footer-brand-col">
-            <p className="footer-brand-tagline">
-              We transform your vision into beautifully crafted spaces — Interior design that inspires, functions beautifully, and reflects your personality.
-            </p>
-            <div className="footer-contact-clean-list">
-              <a href="tel:+919021703030" className="footer-contact-clean-item">
-                <Phone size={14} className="footer-contact-clean-icon" />
-                <span>+91 90217 03030</span>
-              </a>
-              <a href="mailto:sa@iconceptinteriors.com" className="footer-contact-clean-item">
-                <Mail size={14} className="footer-contact-clean-icon" />
-                <span>sa@iconceptinteriors.com</span>
-              </a>
-              <div className="footer-contact-clean-item">
-                <MapPin size={14} className="footer-contact-clean-icon" />
-                <span>165, Dronacharya Nagar, Trimurti Nagar, Nagpur – 440022</span>
-              </div>
-            </div>
-          </div>
-
-          <div className="footer-nav-section">
-            <div className="footer-nav-col">
-              <h5 className="footer-col-heading">The Studio</h5>
-              <ul className="footer-nav-list">
-                <li><a href="#home" onClick={(e) => { e.preventDefault(); onNavigate('home'); }}><span className="fn-arrow">→</span> Home</a></li>
-                <li><a href="#about" onClick={(e) => { e.preventDefault(); onNavigate('about'); }}><span className="fn-arrow">→</span> About us</a></li>
-                <li><a href="#services" onClick={(e) => { e.preventDefault(); }}><span className="fn-arrow">→</span> Our Services</a></li>
-                <li><a href="#portfolio" onClick={(e) => { e.preventDefault(); onNavigate('home', 'portfolio'); }}><span className="fn-arrow">→</span> Project Gallery</a></li>
-                <li><a href="#contacts" onClick={(e) => { e.preventDefault(); onNavigate('contacts'); }}><span className="fn-arrow">→</span> Contact us</a></li>
-              </ul>
-            </div>
-
-            <div className="footer-nav-col">
-              <h5 className="footer-col-heading">Client Services</h5>
-              <ul className="footer-nav-list">
-                <li><a href="#contacts" onClick={(e) => { e.preventDefault(); onNavigate('contacts'); }}><span className="fn-arrow">→</span> Design Consult</a></li>
-                <li><a href="#contacts" onClick={(e) => { e.preventDefault(); onNavigate('contacts'); }}><span className="fn-arrow">→</span> Contact Us</a></li>
-                <li><a href="#contacts" onClick={(e) => { e.preventDefault(); onNavigate('contacts'); }}><span className="fn-arrow">→</span> Get a Quote</a></li>
-                <li><a href="#home" onClick={(e) => { e.preventDefault(); onNavigate('home'); }}><span className="fn-arrow">→</span> Privacy Policy</a></li>
-                <li><a href="#home" onClick={(e) => { e.preventDefault(); onNavigate('home'); }}><span className="fn-arrow">→</span> Terms &amp; Conditions</a></li>
-              </ul>
-            </div>
-
-            <div className="footer-nav-col">
-              <h5 className="footer-col-heading">Follow Our Work</h5>
-              <div className="footer-social-icons-row">
-                <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" className="footer-social-icon-circle" title="Instagram">
-                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-                  </svg>
-                </a>
-                <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" className="footer-social-icon-circle" title="Facebook">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
-                  </svg>
-                </a>
-                <a href="https://pinterest.com" target="_blank" rel="noopener noreferrer" className="footer-social-icon-circle" title="Pinterest">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M12 0C5.37 0 0 5.37 0 12c0 5.08 3.16 9.42 7.63 11.17-.11-.95-.2-2.41.04-3.45.22-.94 1.42-6.02 1.42-6.02s-.36-.72-.36-1.78c0-1.67.97-2.92 2.17-2.92 1.02 0 1.52.77 1.52 1.69 0 1.03-.66 2.57-1 3.99-.28 1.19.6 2.16 1.77 2.16 2.13 0 3.77-2.25 3.77-5.49 0-2.87-2.06-4.88-5.01-4.88-3.41 0-5.42 2.56-5.42 5.2 0 1.03.4 2.13.9 2.74.1.12.11.23.08.35-.09.38-.3.1.22-.34 1.39-.06.23-.2.31-.44.22-1.66-.77-2.7-3.21-2.7-5.17 0-4.2 3.06-8.07 8.81-8.07 4.63 0 8.23 3.3 8.23 7.71 0 4.6-2.9 8.3-6.93 8.3-1.35 0-2.62-.7-3.06-1.54l-.83 3.17c-.3 1.16-1.12 2.61-1.67 3.49C9.7 23.82 10.83 24 12 24c6.63 0 12-5.37 12-12S18.63 0 12 0z"/>
-                  </svg>
-                </a>
-                <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" className="footer-social-icon-circle" title="LinkedIn">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
-                  </svg>
-                </a>
-              </div>
-
-              <div className="footer-review-box">
-                <div className="footer-review-top">
-                  <div className="footer-review-stars">
-                    {[...Array(5)].map((_, i) => <Star key={i} size={13} fill="#D39858" color="#D39858" />)}
-                  </div>
-                  <span className="footer-review-score">4.9</span>
-                </div>
-                <p className="footer-review-count">43 Google Reviews</p>
-              </div>
-            </div>
-
-          </div>
-        </div>
-
-        {/* ── FOUNDER BRAND SIGNATURE (GSAP + SCROLLTRIGGER REVEAL) ── */}
-        <FooterBrandSignature />
-
-        <div className="footer-rule">
-          <div className="footer-rule-line"></div>
-          <div className="footer-rule-diamond">◆</div>
-          <div className="footer-rule-line"></div>
-        </div>
-
-        <div className="footer-bottom">
-          <p className="footer-bottom-copy">© {new Date().getFullYear()} iConcept Interiors — All Rights Reserved</p>
-          <p className="footer-bottom-craft">Crafted with precision · Nagpur, India</p>
-        </div>
-      </footer>
+      {/* ══ SITE FOOTER ══ */}
+      <Footer onNavigate={onNavigate} onOpenModal={onOpenModal} />
 
     </div>
   );

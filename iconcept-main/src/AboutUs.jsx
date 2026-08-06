@@ -1,6 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import footerBanner from './assets/footer_banner_new.jpg';
-import FooterBrandSignature from './FooterBrandSignature';
+import Footer from './Footer';
 import aboutHeroPhoto from './assets/about_hero_user_photo.png';
 import barLoungeHero from './assets/bar_lounge_hero.jpg';
 import sameerAgrawalImg from './assets/sameer_agrawal.jpg';
@@ -228,34 +227,64 @@ const ROADMAP_MILESTONES = [
 
 const AWARDS_LIST = [
   { 
-    year: '2024', 
-    title: 'WINNER AT IDEA DESIGN AWARD - NAGPUR', 
-    category: 'Interior Design - Residential',
-    image: award2024
-  },
-  { 
-    year: '2023', 
-    title: 'WINNER AT IDEA DESIGN AWARD - NAGPUR', 
-    category: 'Interior Design - Residential',
-    image: award2023_1
-  },
-  { 
-    year: '2023', 
-    title: 'WINNER AT IDEA DESIGN AWARD - NAGPUR', 
+    id: 5,
+    year: '2018', 
+    title: 'FOAID DESIGN AWARD', 
+    subtitle: 'Runner Up at FOAID Design Award - Mumbai',
+    location: 'Mumbai',
+    categoryType: 'Commercial',
     category: 'Interior Design - Commercial',
-    image: award2023_2
+    badge: 'RUNNER UP 2018',
+    desc: 'National recognition at the prestigious Festival of Architecture and Interior Design (FOAID) in Mumbai.',
+    image: award2018
   },
   { 
+    id: 4,
     year: '2020', 
-    title: 'WINNER AT IDEA DESIGN AWARD - NAGPUR', 
+    title: 'IDEA DESIGN AWARD', 
+    subtitle: 'Winner at IDEA Design Award - Nagpur',
+    location: 'Pune / Nagpur',
+    categoryType: 'Residential',
     category: 'Interior Design - Residential Pune',
+    badge: 'WINNER 2020',
+    desc: 'Celebrated for regional expansion, luxury villa architecture, and high-end residential interiors in Pune.',
     image: award2020
   },
   { 
-    year: '2018', 
-    title: 'RUNNER UP AT FOAID DESIGN AWARD - MUMBAI', 
+    id: 3,
+    year: '2023', 
+    title: 'IDEA DESIGN AWARD', 
+    subtitle: 'Winner at IDEA Design Award - Nagpur',
+    location: 'Nagpur',
+    categoryType: 'Commercial',
     category: 'Interior Design - Commercial',
-    image: award2018
+    badge: 'WINNER 2023',
+    desc: 'Awarded for landmark commercial corporate headquarters, executive suites, and luxury retail showroom design.',
+    image: award2023_2
+  },
+  { 
+    id: 2,
+    year: '2023', 
+    title: 'IDEA DESIGN AWARD', 
+    subtitle: 'Winner at IDEA Design Award - Nagpur',
+    location: 'Nagpur',
+    categoryType: 'Residential',
+    category: 'Interior Design - Residential',
+    badge: 'WINNER 2023',
+    desc: 'Recognized for innovative residential interior styling, custom furniture design, and luxury penthouse spaces.',
+    image: award2023_1
+  },
+  { 
+    id: 1,
+    year: '2024', 
+    title: 'IDEA DESIGN AWARD', 
+    subtitle: 'Winner at IDEA Design Award - Nagpur',
+    location: 'Nagpur',
+    categoryType: 'Residential',
+    category: 'Interior Design - Residential',
+    badge: 'WINNER 2024',
+    desc: 'Honored for exceptional craftsmanship, bespoke villa spatial planning, and residential interior excellence.',
+    image: award2024
   }
 ];
 
@@ -267,6 +296,23 @@ export default function AboutUs({ onNavigate, onOpenModal }) {
   const [activeRoadmapYearIndex, setActiveRoadmapYearIndex] = useState(0);
   const [isRoadmapAutoPlaying, setIsRoadmapAutoPlaying] = useState(true);
   const [activeAwardIndex, setActiveAwardIndex] = useState(0);
+  const [isAwardAutoPlaying, setIsAwardAutoPlaying] = useState(true);
+  const [awardFilter, setAwardFilter] = useState('All');
+  const [selectedAwardModal, setSelectedAwardModal] = useState(null);
+
+  const filteredAwards = AWARDS_LIST.filter(item => {
+    if (awardFilter === 'All') return true;
+    return item.categoryType === awardFilter;
+  });
+
+  // Auto-cycle awards slideshow every 4 seconds in sync with description
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setActiveAwardIndex((prev) => (prev + 1) % AWARDS_LIST.length);
+    }, 4000);
+
+    return () => clearInterval(interval);
+  }, []);
 
   // Smooth 6-second auto-cycle for effortless, comfortable reading
   useEffect(() => {
@@ -675,189 +721,91 @@ export default function AboutUs({ onNavigate, onOpenModal }) {
         </div>
       </section>
 
-        {/* PHOTO-MATCHED AWARD & ACHIEVEMENT SECTION */}
-        <section className="about-awards-matched-section">
-          <div className="awards-matched-container">
+        {/* ══ SIDE-BY-SIDE SYNCED AWARD SHOWCASE (4-SEC AUTO-SLIDE) ══ */}
+        <section className="synced-awards-showcase-section">
+          <div className="synced-awards-container">
             
-            {/* Header: Badge Pill + Title */}
-            <div className="awards-matched-header">
+            {/* Section Header */}
+            <div className="synced-section-header" style={{ marginBottom: '2.5rem' }}>
               <div className="about-badge-pill-light" style={{ width: 'fit-content', marginBottom: '0.75rem' }}>
-                <span className="gold-dot"></span>
-                <span>AWARD & ACHIEVEMENT</span>
+                <Trophy size={14} className="sparkle-gold-icon" />
+                <span>HONORS & NATIONAL RECOGNITION</span>
               </div>
               <h2 className="awards-matched-title">
-                Building Trust <span className="highlight-gold-text">Creating Perfection</span>
+                Awards & <span className="highlight-gold-text">Achievements</span>
               </h2>
             </div>
 
-            {/* Split Grid: Left Photo Box, Right Award List */}
-            <div className="awards-matched-grid">
+            <div className="synced-awards-grid">
               
-              {/* Left Side: Single Clean High-Res Photo Container */}
-              <div className="award-left-photo-column">
-                <div className="award-single-clean-box">
+              {/* Left Column: Rounded Portrait Image with Bottom Dark Pill Overlay */}
+              <div className="synced-photo-col">
+                <div className="synced-photo-card">
                   <img 
-                    key={activeAwardIndex}
                     src={AWARDS_LIST[activeAwardIndex].image} 
                     alt={AWARDS_LIST[activeAwardIndex].title} 
-                    className="award-clean-photo-img"
+                    className="synced-photo-img photo-slide-enter"
+                    key={activeAwardIndex}
                   />
-                  <div className="award-photo-badge-overlay">
-                    <span className="award-badge-year">{AWARDS_LIST[activeAwardIndex].year}</span>
-                    <span className="award-badge-cat">{AWARDS_LIST[activeAwardIndex].category}</span>
+                  <div className="synced-photo-gradient-vignette"></div>
+                  
+                  {/* Bottom Dark Pill Overlay matching reference image layout */}
+                  <div className="synced-photo-bottom-pill">
+                    <span>EST. 2016 • {AWARDS_LIST[activeAwardIndex].badge}</span>
                   </div>
                 </div>
               </div>
 
-              {/* Right Side: 5 Awards Interactive List */}
-              <div className="award-right-list-column">
-                {AWARDS_LIST.map((award, idx) => (
-                  <div 
-                    key={idx}
-                    className={`award-list-row ${idx === activeAwardIndex ? 'active-award-row' : ''}`}
-                    onMouseEnter={() => setActiveAwardIndex(idx)}
-                    onClick={() => setActiveAwardIndex(idx)}
-                  >
-                    <span className="award-row-year">{award.year}</span>
-                    <div className="award-row-content">
-                      <h4 className="award-row-title">{award.title}</h4>
-                      <span className="award-row-category">{award.category}</span>
-                    </div>
+              {/* Right Column: Awards Content Synced with Image */}
+              <div className="synced-content-col" key={`content-${activeAwardIndex}`}>
+                
+                <div className="synced-meta-pills-row">
+                  <span className="synced-year-pill">{AWARDS_LIST[activeAwardIndex].year}</span>
+                  <span className="synced-category-pill">{AWARDS_LIST[activeAwardIndex].category}</span>
+                  <span className="synced-location-pill">
+                    <MapPin size={13} /> {AWARDS_LIST[activeAwardIndex].location}
+                  </span>
+                </div>
+
+                <h2 className="synced-award-main-title content-fade-slide-up">
+                  <span className="synced-title-prefix">HONORS </span>
+                  {AWARDS_LIST[activeAwardIndex].subtitle.toUpperCase()}
+                </h2>
+
+                <p className="synced-award-description content-fade-slide-up">
+                  {AWARDS_LIST[activeAwardIndex].desc}
+                </p>
+
+                {/* 4-Second Progress Line & Interactive Year Navigation */}
+                <div className="synced-nav-timeline">
+                  <div className="synced-timeline-pills">
+                    {AWARDS_LIST.map((award, idx) => (
+                      <button
+                        key={idx}
+                        className={`synced-timeline-btn ${idx === activeAwardIndex ? 'active-timeline-btn' : ''}`}
+                        onClick={() => setActiveAwardIndex(idx)}
+                      >
+                        <span className="timeline-year">{award.year}</span>
+                        <span className="timeline-sub">{award.categoryType}</span>
+                        {idx === activeAwardIndex && (
+                          <div className="timeline-progress-bar">
+                            <div className="timeline-progress-fill"></div>
+                          </div>
+                        )}
+                      </button>
+                    ))}
                   </div>
-                ))}
+                </div>
+
               </div>
+
             </div>
+
           </div>
         </section>
 
-      {/* PRE-FOOTER BANNER WITH GRADIENT MASK & CENTERED LOGO OVERLAY */}
-      <div className="footer-banner-section" onClick={onOpenModal}>
-        <img src={footerBanner} alt="iConcept Interiors" className="footer-banner-img" />
-        <div className="footer-banner-mask"></div>
-        <div className="footer-banner-center-content">
-          <img src="https://iconceptinteriors.com/wp-content/uploads/2025/06/iConcept-Logo-300x133.png" alt="iConcept Interiors Logo" className="footer-banner-logo" />
-        </div>
-      </div>
-
-      {/* ══ MAIN FOOTER ══ */}
-      <footer id="contacts" className="site-footer">
-
-        <div className="site-footer__inner">
-
-          {/* BRAND COLUMN */}
-          <div className="footer-brand-col">
-            <p className="footer-brand-tagline">
-              We transform your vision into beautifully crafted spaces — Interior design that inspires, functions beautifully, and reflects your personality.
-            </p>
-
-            {/* Clean Minimal Contact List (No Bulky Cards) */}
-            <div className="footer-contact-clean-list">
-              <a href="tel:+919021703030" className="footer-contact-clean-item">
-                <Phone size={14} className="footer-contact-clean-icon" />
-                <span>+91 90217 03030</span>
-              </a>
-              <a href="mailto:sa@iconceptinteriors.com" className="footer-contact-clean-item">
-                <Mail size={14} className="footer-contact-clean-icon" />
-                <span>sa@iconceptinteriors.com</span>
-              </a>
-              <div className="footer-contact-clean-item">
-                <MapPin size={14} className="footer-contact-clean-icon" />
-                <span>165, Dronacharya Nagar, Trimurti Nagar, Nagpur – 440022</span>
-              </div>
-            </div>
-          </div>
-
-          {/* NAV COLUMNS */}
-          <div className="footer-nav-section">
-
-            <div className="footer-nav-col">
-              <h5 className="footer-col-heading">The Studio</h5>
-              <ul className="footer-nav-list">
-                <li><a href="#about" onClick={(e) => { e.preventDefault(); onNavigate('about'); }}><span className="fn-arrow">→</span> About Us</a></li>
-                <li><a href="#portfolio" onClick={(e) => { e.preventDefault(); onNavigate('home', 'portfolio'); }}><span className="fn-arrow">→</span> Our Projects</a></li>
-                <li><a href="#services" onClick={(e) => { e.preventDefault(); onNavigate('home', 'services'); }}><span className="fn-arrow">→</span> Services</a></li>
-                <li><a href="#services" onClick={(e) => { e.preventDefault(); onNavigate('home', 'services'); }}><span className="fn-arrow">→</span> Our Process</a></li>
-                <li><a href="#services" onClick={(e) => { e.preventDefault(); onNavigate('home', 'services'); }}><span className="fn-arrow">→</span> FAQ</a></li>
-              </ul>
-            </div>
-
-            <div className="footer-nav-col">
-              <h5 className="footer-col-heading">Client Services</h5>
-              <ul className="footer-nav-list">
-                <li><a href="#contacts" onClick={(e) => { e.preventDefault(); onNavigate('contacts'); }}><span className="fn-arrow">→</span> Design Consult</a></li>
-                <li><a href="#contacts" onClick={(e) => { e.preventDefault(); onNavigate('contacts'); }}><span className="fn-arrow">→</span> Contact Us</a></li>
-                <li><a href="#contacts" onClick={(e) => { e.preventDefault(); onNavigate('contacts'); }}><span className="fn-arrow">→</span> Get a Quote</a></li>
-                <li><a href="#home" onClick={(e) => { e.preventDefault(); onNavigate('home'); }}><span className="fn-arrow">→</span> Privacy Policy</a></li>
-                <li><a href="#home" onClick={(e) => { e.preventDefault(); onNavigate('home'); }}><span className="fn-arrow">→</span> Terms &amp; Conditions</a></li>
-              </ul>
-            </div>
-
-            <div className="footer-nav-col">
-              <h5 className="footer-col-heading">Follow Our Work</h5>
-              <div className="footer-social-icons-row">
-                <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" className="footer-social-icon-circle" title="Instagram">
-                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-                  </svg>
-                </a>
-                <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" className="footer-social-icon-circle" title="Facebook">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
-                  </svg>
-                </a>
-                <a href="https://pinterest.com" target="_blank" rel="noopener noreferrer" className="footer-social-icon-circle" title="Pinterest">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M12 0C5.37 0 0 5.37 0 12c0 5.08 3.16 9.42 7.63 11.17-.11-.95-.2-2.41.04-3.45.22-.94 1.42-6.02 1.42-6.02s-.36-.72-.36-1.78c0-1.67.97-2.92 2.17-2.92 1.02 0 1.52.77 1.52 1.69 0 1.03-.66 2.57-1 3.99-.28 1.19.6 2.16 1.77 2.16 2.13 0 3.77-2.25 3.77-5.49 0-2.87-2.06-4.88-5.01-4.88-3.41 0-5.42 2.56-5.42 5.2 0 1.03.4 2.13.9 2.74.1.12.11.23.08.35-.09.38-.3.1.22-.34 1.39-.06.23-.2.31-.44.22-1.66-.77-2.7-3.21-2.7-5.17 0-4.2 3.06-8.07 8.81-8.07 4.63 0 8.23 3.3 8.23 7.71 0 4.6-2.9 8.3-6.93 8.3-1.35 0-2.62-.7-3.06-1.54l-.83 3.17c-.3 1.16-1.12 2.61-1.67 3.49C9.7 23.82 10.83 24 12 24c6.63 0 12-5.37 12-12S18.63 0 12 0z"/>
-                  </svg>
-                </a>
-                <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" className="footer-social-icon-circle" title="LinkedIn">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
-                  </svg>
-                </a>
-              </div>
-
-              <div className="footer-review-box">
-                <div className="footer-review-top">
-                  <div className="footer-review-stars">
-                    {[...Array(5)].map((_, i) => <Star key={i} size={13} fill="#D39858" color="#D39858" />)}
-                  </div>
-                  <span className="footer-review-score">4.9</span>
-                </div>
-                <p className="footer-review-count">43 Google Reviews</p>
-              </div>
-            </div>
-
-          </div>
-        </div>
-
-        {/* ── FOUNDER BRAND SIGNATURE (GSAP + SCROLLTRIGGER REVEAL) ── */}
-        <FooterBrandSignature />
-
-        <div className="footer-rule">
-          <div className="footer-rule-line"></div>
-          <div className="footer-rule-diamond">◆</div>
-          <div className="footer-rule-line"></div>
-        </div>
-
-        <div className="footer-bottom">
-          <p className="footer-bottom-copy">© {new Date().getFullYear()} iConcept Interiors — All Rights Reserved</p>
-          <p className="footer-bottom-craft">Crafted with precision · Nagpur, India</p>
-        </div>
-
-      </footer>
-
-      {/* Floating Action Buttons */}
-      <div className="floating-actions-stack-right">
-        <a href="https://wa.me/919021703030" target="_blank" rel="noopener noreferrer" className="whatsapp-float-btn" title="Chat on WhatsApp">
-          <MessageCircle size={24} />
-        </a>
-        <button className="scroll-top-float-btn" onClick={scrollToTop} title="Scroll to Top">
-          <ArrowUp size={20} />
-        </button>
-      </div>
+      {/* ══ SITE FOOTER ══ */}
+      <Footer onNavigate={onNavigate} onOpenModal={onOpenModal} />
     </div>
   );
 }
